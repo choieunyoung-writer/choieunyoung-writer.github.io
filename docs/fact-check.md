@@ -13,11 +13,11 @@
 | 같은 판본의 링크 | 9781529376067 (낭독자 이름으로 등록된 다른 상품) | 9781529376043 (종이책) | [Hachette UK](https://hachette.co.uk/titles/greta-jung/shokos-smile/9781529376067) |
 | 『애쓰지 않아도』 출간일 | 2022년 5월 5일 | 2022년 4월 30일 | [교보](https://product.kyobobook.co.kr/detail/S000000939081), 인터파크, Goodreads. 5월 5일은 [리디](https://ridibooks.com/books/754034553) 한 곳 |
 
-## 2. 포트폴리오와 공개 자료가 다른 것 (고치지 않음)
+## 2. 포트폴리오와 공개 자료가 다른 것 (태국어판 외에는 고치지 않음)
 
 | 항목 | 사이트(포트폴리오) | 공개 자료 | 상태 |
 |---|---|---|---|
-| 『밝은 밤』 태국어판 | 출간 예정 | 이미 판매 중. Bibli, 2024년 7월 무렵, 번역 อภิชญา บุญรินทร์ ([Naiin](https://www.naiin.com/product/detail/618480), [Biblio](https://www.biblio-store.com/must-reads/must-read-brightnight/), [Goodreads](https://www.goodreads.com/work/editions/92296062)) | 고운대표 결정 |
+| 『밝은 밤』 태국어판 | 출간 예정 | 이미 판매 중. Bibli, 2024년 7월 무렵, 번역 อภิชญา บุญรินทร์ ([Naiin](https://www.naiin.com/product/detail/618480), [Biblio](https://www.biblio-store.com/must-reads/must-read-brightnight/), [Goodreads](https://www.goodreads.com/work/editions/92296062)) | 고운대표 승인으로 "출간됨"으로 옮김 (2026-12-25) |
 | 『쇼코의 미소』 쪽수 | 300 | [교보](https://product.kyobobook.co.kr/detail/S000000779649) 296 · 도서관 293 | 300쪽 표기는 못 찾음. 문학동네 문의 |
 | 『밝은 밤』 쪽수 | 343 | [예스24](https://m.yes24.com/goods/detail/111118950) 344 | 세는 법 차이로 보임 |
 | 『아주 희미한 빛으로도』 쪽수 | 349 | [예스24](https://www.yes24.com/Product/Goods/120761010)·[교보](https://product.kyobobook.co.kr/detail/S000203331812) 352 | 위와 같음 |
@@ -32,7 +32,9 @@
 - **줄거리:** 표제작 「아주 희미한 빛으로도」 스물일곱 희원과 강사 ([세계일보](https://www.segye.com/newsView/20230822509625)) · 「일 년」 정규직과 인턴 · 「몫」 교지 편집부 ([지쿠마쇼보](https://www.chikumashobo.co.jp/product/9784480832238/)) · 「사라지는, 사라지지 않는」 육십대 여성이 홍콩의 작은딸을 만남 ([국립산림과학원 도서관](https://book.nifos.go.kr/library/10110/contents/6767726)) · 「한지와 영주」 수도원과 케냐 청년(프랑스) · 「먼 곳에서 온 노래」 죽은 선배가 살던 페테르부르크를 찾아감 ([KCI 논문](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002918323)) · 『밝은 밤』 정선·영옥·미선·지연 4대, 희령, 백정의 딸
 - **번역판:** 아래 4번 표에 정리
 
-## 4. 빈칸을 채울 수 있는 정보 (아직 사이트에 넣지 않음)
+## 4. 빈칸을 채울 수 있는 정보
+
+2026-12-25 고운대표 승인으로 『쇼코의 미소』 일본·대만·스페인어판만 사이트에 넣음. 나머지는 아직.
 
 | 책 | 판본 | 출판사 | 연도 | 번역 | 근거 |
 |---|---|---|---|---|---|
