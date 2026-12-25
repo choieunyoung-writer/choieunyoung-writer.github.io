@@ -169,7 +169,6 @@ M = [
  ('(작가님 확인 전)', '(pending confirmation)'),
  ('사진: 문학광장 [촬영자 표기 — 작가님 확인 후]', 'Photo: Munhak Gwangjang [photographer credit pending]'),
  ('시안입니다. 아래 내용은 작가님 확인 전 자리표시이며 실제 정보가 아닙니다.', 'Draft. Content below is placeholder, pending the author’s confirmation.'),
- ('[문의 용도 한두 줄 — 예: 강연·번역·출판 문의. 작가님 확인 후]', '[One or two lines on enquiries — e.g. talks, translation, publishing. Pending confirmation]'),
  ('2013년 『작가세계』 신인상, 중편소설 「쇼코의 미소」 당선', '2013, Writer’s World (Jakga Segye) New Writer’s Award for the novella “Shoko’s Smile”'),
  ('사진: 문학광장 작가정보 [촬영자 표기 — 작가님 확인 후]', 'Photo: Munjang (Literature Plaza) author page [Photographer credit — pending confirmation]'),
  ('[작가 소개 한두 줄 — 작가님이 주신 글로 채웁니다]', '[One or two lines about the author — from the author’s own text]'),
