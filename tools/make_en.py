@@ -167,7 +167,6 @@ M = [
  ('소설집 『쇼코의 미소』(2016), 『내게 무해한 사람』(2018), 『아주 희미한 빛으로도』(2023), 장편소설 『밝은 밤』(2021), 짧은 소설 『애쓰지 않아도』(2022), 산문집 『백지 앞에서』(2026)를 펴냈다.', 'Her books include the story collections Shoko’s Smile (2016), Someone Who Can’t Hurt Me (2018) and Even the Faintest Light (2023), the novel Bright Night (2021), the short fiction collection [English title pending] (2022), and the essay collection Before a Blank Page (2026).'),
  ('작품은 영어·일본어·중국어·스페인어 등으로 번역되어 출간되었다.', 'Her work has been published in English, Japanese, Chinese, Spanish and other languages.'),
  ('(작가님 확인 전)', '(pending confirmation)'),
- ('[작가님이 덧붙이고 싶은 이야기 — 작가님 확인 후]', '[Anything else the author would like to add — pending confirmation]'),
  ('사진: 문학광장 [촬영자 표기 — 작가님 확인 후]', 'Photo: Munhak Gwangjang [photographer credit pending]'),
  ('시안입니다. 아래 내용은 작가님 확인 전 자리표시이며 실제 정보가 아닙니다.', 'Draft. Content below is placeholder, pending the author’s confirmation.'),
  ('[문의 용도 한두 줄 — 예: 강연·번역·출판 문의. 작가님 확인 후]', '[One or two lines on enquiries — e.g. talks, translation, publishing. Pending confirmation]'),
