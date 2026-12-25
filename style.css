@@ -876,6 +876,7 @@ html[lang="en"] .tag .t{min-height:2.5em;text-wrap:balance}
 
 /* 소개 둘째 문단 · 수상작 · (영어판) 책 속 문장 */
 .ab-body>p+p:not(.source-note){margin-top:1.5em}
+.ab-body>.spec:first-child{margin-top:0}
 .awards .w{color:var(--soft)}
 .from-book blockquote{margin:0;max-width:36em}
 .from-book blockquote+blockquote{margin-top:clamp(40px,4.5vw,64px)}
