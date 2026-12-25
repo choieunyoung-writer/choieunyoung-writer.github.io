@@ -1,0 +1,9 @@
+# GitHub Pages가 홈페이지를 만들 때 빼는 파일(저장소에는 그대로 있다).
+# 빼지 않으면 www.choieunyoung.net/open-items.html 처럼 안쪽 메모가 홈페이지 주소로 열린다.
+exclude:
+  - CNAME
+  - "*.md"
+  - docs
+  - tools
+  - book.html
+  - en/book.html
