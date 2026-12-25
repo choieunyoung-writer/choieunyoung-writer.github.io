@@ -11,12 +11,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ko" href="https://choieunyoung-writer.github.io/book-effortless.html"><link rel="alternate" hreflang="en" href="https://choieunyoung-writer.github.io/en/book-effortless.html">
-<link rel="stylesheet" href="../style.css?v=43">
+<link rel="stylesheet" href="../style.css?v=44">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('bookOpen')){sessionStorage.removeItem('bookOpen');document.documentElement.classList.add('arrive')}}catch(e){}</script>
 </head>
-<body class="page-book">
+<body class="page-book wall-effortless">
 <a class="skip-link" href="#content">Skip to content</a>
 <p class="draft">Draft. Content below is placeholder, pending the author’s confirmation.</p>
 <header class="sitehead">
@@ -24,53 +24,36 @@
   <nav class="menu" aria-label="Main menu"><a href="works.html" aria-current="page">Books</a><a href="news.html">News</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   <div class="lang" aria-label="Language"><a href="../book-effortless.html" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true">·</span><a href="book-effortless.html" aria-current="true" lang="en">EN</a></div>
 </header>
-<main id="content" class="panel">
+<main id="content" class="folio">
   <!-- 출처: docs/book-contents.md(2026-11-17 자료조사, 리디·교보 Contents 일치). About 문구=Publisher, 인용=책 본문. 쪽수·게재 허락은 작가님·Publisher 확인 필요 -->
-  <section class="wrap">
-    <a class="more back" href="works.html">← All books</a>
-    <article class="book reveal">
-      <a class="work book-effortless" aria-hidden="true" tabindex="-1"><span class="cover"><span>[English title]</span></span></a>
-      <div class="book-text">
-        <h1 class="book-title">[English title]</h1>
-        <p class="entry-meta"><time datetime="2022">2022</time> · Short fiction · Maumsanchaek</p>
-        <p class="book-tagline">[Publisher’s description — English pending]</p>
-        <blockquote class="book-excerpt"><p>[Excerpt from the book — English translation pending]</p><footer>— [source, English pending]</footer></blockquote>
-        <div class="prose"><p>[About the book — pending confirmation]</p></div>
-        <section class="toc reveal" aria-labelledby="toc-h"><h2 id="toc-h">Contents</h2><ol class="toc-list"><li>Author’s afterword</li><li>[English title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li><li>[Story title]</li></ol></section>
-        <dl class="facts">
-          <dt>Translator</dt><dd>[Language · publisher — pending confirmation]</dd>
-          <dt>Press</dt><dd>[Press quote — pending permission]</dd>
-        </dl>
-        <p class="buy">[Bookshop link — pending confirmation]</p>
-      </div>
-    </article>
-    <section class="editions reveal" aria-labelledby="ed-h">
-      <h2 id="ed-h">[English title] around the world</h2>
-      <p class="hint">Select an edition to read more.</p>
-      <!-- 판본 칸 순서는 docs/translations-form.md와 같다: Language/Country · Translator판 제목 · Publisher · Year · Translator가 · About · 링크.
-           표지는 "표지: 됨"인 판본만 실제 이미지, 나머지는 메인 책 색 목업 -->
-      <ul class="ed-grid">
-      <li><button type="button" class="ed work book-effortless ko-ed" aria-expanded="false" aria-controls="ed-panel" data-ed="1">
-        <span class="cover"><span>[English title]</span></span>
-        <span class="ed-lang">Korean/Korea</span><span class="ed-year">2018</span>
-      </button>
-      <template id="ed-1"><h3 class="ed-title">[English title]</h3><dl class="facts"><dt>Language/Country</dt><dd>Korean/Korea</dd><dt>Publisher</dt><dd>Munhakdongne</dd><dt>Year</dt><dd>2018</dd></dl><p>[One or two lines — from the author]</p><p class="buy">[Link — from the author]</p></template></li>
-      <li><button type="button" class="ed work book-effortless" aria-expanded="false" aria-controls="ed-panel" data-ed="2">
-        <span class="cover"><span>[Translated title]</span></span>
-        <span class="ed-lang">[Language/Country]</span><span class="ed-year">[Year]</span>
-      </button>
-      <template id="ed-2"><h3 class="ed-title">[Translated title]</h3><dl class="facts"><dt>Language/Country</dt><dd>[Language/Country]</dd><dt>Publisher</dt><dd>[Publisher]</dd><dt>Year</dt><dd>[Year]</dd><dt>Translator</dt><dd>[Translator]</dd></dl><p>[One or two lines — from the author]</p><p class="buy">[Link — from the author]</p></template></li>
-      <li><button type="button" class="ed work book-effortless" aria-expanded="false" aria-controls="ed-panel" data-ed="3">
-        <span class="cover"><span>[Translated title]</span></span>
-        <span class="ed-lang">[Language/Country]</span><span class="ed-year">[Year]</span>
-      </button>
-      <template id="ed-3"><h3 class="ed-title">[Translated title]</h3><dl class="facts"><dt>Language/Country</dt><dd>[Language/Country]</dd><dt>Publisher</dt><dd>[Publisher]</dd><dt>Year</dt><dd>[Year]</dd><dt>Translator</dt><dd>[Translator]</dd></dl><p>[One or two lines — from the author]</p><p class="buy">[Link — from the author]</p></template></li>
-      </ul>
-      <div id="ed-panel" class="ed-panel" hidden aria-live="polite"></div>
-    </section>
+  <!-- About·수록작 설명·분량·Translator Language: Munhakdongne 「Author Portfolio」(Choi Eunyoung, 2026-12 교정본, 고운대표 전달)를 옮긴 초안. Contents: docs/book-contents.md. 작가님·Publisher 확인 전 -->
+  <article>
+  <section class="stage">
+    <span class="room-book work book-effortless" aria-hidden="true"><span class="tome"><span class="cover"><span>[English title]</span></span></span></span>
+    <div class="stage-text">
+      <h1 class="stage-title">[English title]</h1>
+      <p class="stage-meta"><time datetime="2022">2022</time> · Short fiction · Maumsanchaek</p>
+      <p class="stage-line">[Publisher’s description — English pending]</p>
+    </div>
   </section>
+  <section class="about-book" aria-labelledby="ab-h">
+    <h2 id="ab-h" class="side-label">About</h2>
+    <div class="ab-body reveal">
+      <p>[About the book — pending confirmation]</p>
+      <dl class="spec"><div><dt>Published</dt><dd>May 5, 2022, Maumsanchaek</dd></div><div><dt>Illustrations</dt><dd>[Illustrator’s name in English]</dd></div><div><dt>Translations</dt><dd>[Language · publisher — Pending confirmation]</dd></div><div><dt>Bookshops</dt><dd>[Bookshop link — pending confirmation]</dd></div></dl>
+    </div>
+  </section>
+  <section class="contents" aria-labelledby="toc-h">
+    <h2 id="toc-h" class="side-label">Selected stories</h2>
+    <p>[Contents — English titles pending]</p>
+  </section>
+  </article>
+  <nav class="turn" aria-label="Other books">
+    <a class="prev wall-bright-night" href="book-bright-night.html"><span class="work book-bright-night"><span class="cover"><span>Bright Night</span></span></span><span class="turn-t"><small>Earlier book · 2021</small>Bright Night</span></a>
+    <a class="next wall-faint-light" href="book-faint-light.html"><span class="work book-faint-light"><span class="cover"><span>Even the Faintest Light</span></span></span><span class="turn-t"><small>Next book · 2023</small>Even the Faintest Light</span></a>
+  </nav>
 </main>
-<footer><nav class="footnav"><a href="works.html">Books</a><a href="news.html">News</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="studio/" class="catdoor" aria-label="응접실"><img src="studio/assets/cat.png" alt="" width="16" height="14"></a></nav>© Choi Eunyoung</footer>
+<footer><nav class="footnav"><a href="works.html">Books</a><a href="news.html">News</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="../studio/" class="catdoor" aria-label="응접실"><img src="../studio/assets/cat.png" alt="" width="16" height="14"></a></nav>© Choi Eunyoung</footer>
 <script>
 // 스크롤하면 은은하게 나타나기. 움직임을 꺼 둔 사용자에겐 CSS에서 바로 보이게 처리.
 (function(){
@@ -80,18 +63,5 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script>
-// 판본 누르면 아래에 설명 열기(같은 판본 다시 누르면 닫기)
-(function(){
-  var panel=document.getElementById('ed-panel');
-  document.querySelectorAll('.ed').forEach(function(b){b.addEventListener('click',function(){
-    var open=b.getAttribute('aria-expanded')==='true';
-    document.querySelectorAll('.ed').forEach(function(x){x.setAttribute('aria-expanded','false')});
-    if(open){panel.hidden=true;return;}
-    b.setAttribute('aria-expanded','true');
-    panel.innerHTML='';panel.appendChild(document.getElementById('ed-'+b.dataset.ed).content.cloneNode(true));
-    panel.hidden=false;
-  })});
-})();
-</script>
+<script src="../book-open.js?v=2"></script>
 </body></html>

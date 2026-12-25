@@ -11,12 +11,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ko" href="https://choieunyoung-writer.github.io/book-blank-page.html"><link rel="alternate" hreflang="en" href="https://choieunyoung-writer.github.io/en/book-blank-page.html">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('bookOpen')){sessionStorage.removeItem('bookOpen');document.documentElement.classList.add('arrive')}}catch(e){}</script>
 </head>
-<body class="page-book">
+<body class="page-book wall-blank-page">
 <a class="skip-link" href="#content">본문으로 바로가기</a>
 <p class="draft">시안입니다. 아래 내용은 작가님 확인 전 자리표시이며 실제 정보가 아닙니다.</p>
 <header class="sitehead">
@@ -24,64 +24,55 @@
   <nav class="menu" aria-label="주 메뉴"><a href="works.html" aria-current="page">작품</a><a href="news.html">소식</a><a href="about.html">소개</a><a href="contact.html">연락</a></nav>
   <div class="lang" aria-label="언어"><a href="book-blank-page.html" aria-current="true" lang="ko">한국어</a><span aria-hidden="true">·</span><a href="en/book-blank-page.html" lang="en" hreflang="en">EN</a></div>
 </header>
-<main id="content" class="panel">
+<main id="content" class="folio">
   <!-- 고운대표 전달 2026-10-16(서점 카탈로그: 최은영 산문, 문학동네, 2026.04.30) -->
-  <section class="wrap">
-    <a class="more back" href="works.html">← 작품 목록</a>
-    <article class="book reveal">
-      <a class="work book-blank-page" aria-hidden="true" tabindex="-1"><span class="cover"><span>백지 앞에서</span></span></a>
-      <div class="book-text">
-        <h1 class="book-title">백지 앞에서</h1>
-        <p class="entry-meta"><time datetime="2026-04-30">2026년 4월 30일</time> · 산문(첫 산문집) · 문학동네</p>
-        <p class="quote">[작품 속 문장 한 줄 — 작가님이 고른 것]</p>
-        <div class="prose"><p>[작품 소개 — 작가님·출판사 확인 후]</p></div>
-        <dl class="facts">
-          <dt>번역</dt><dd>[언어 · 출판사 — 작가님 확인 후]</dd>
-          <dt>서평</dt><dd>[매체 인용 — 허락 확인 후]</dd>
-        </dl>
-        <p class="buy">[서점 링크 — 작가님 확인 후]</p>
-      </div>
-    </article>
-    <section class="editions reveal" aria-labelledby="ed-h">
-      <h2 id="ed-h">여러 나라의 『백지 앞에서』</h2>
-      <p class="hint">판본을 누르면 설명이 열립니다.</p>
-      <!-- 판본 칸 순서는 docs/translations-form.md와 같다: 언어/나라 · 번역판 제목 · 출판사 · 연도 · 번역가 · 소개 · 링크.
-           표지는 "표지: 됨"인 판본만 실제 이미지, 나머지는 메인 책 색 목업 -->
-      <ul class="ed-grid">
-      <li><button type="button" class="ed work book-blank-page ko-ed" aria-expanded="false" aria-controls="ed-panel" data-ed="1">
-        <span class="cover"><span>백지 앞에서</span></span>
-        <span class="ed-lang">한국어/한국</span><span class="ed-year">2026</span>
-      </button>
-      <template id="ed-1"><h3 class="ed-title">백지 앞에서</h3><dl class="facts"><dt>언어/나라</dt><dd>한국어/한국</dd><dt>출판사</dt><dd>문학동네</dd><dt>연도</dt><dd>2026</dd></dl><p>[소개 한두 줄 — 작가님이 주신 내용으로]</p><p class="buy">[링크 — 작가님이 주신 링크]</p></template></li>
-      <li><button type="button" class="ed work book-blank-page" aria-expanded="false" aria-controls="ed-panel" data-ed="2">
-        <span class="cover"><span>[번역판 제목]</span></span>
-        <span class="ed-lang">[언어/나라]</span><span class="ed-year">[연도]</span>
-      </button>
-      <template id="ed-2"><h3 class="ed-title">[번역판 제목]</h3><dl class="facts"><dt>언어/나라</dt><dd>[언어/나라]</dd><dt>출판사</dt><dd>[출판사]</dd><dt>연도</dt><dd>[연도]</dd><dt>번역</dt><dd>[번역가]</dd></dl><p>[소개 한두 줄 — 작가님이 주신 내용으로]</p><p class="buy">[링크 — 작가님이 주신 링크]</p></template></li>
-      <li><button type="button" class="ed work book-blank-page" aria-expanded="false" aria-controls="ed-panel" data-ed="3">
-        <span class="cover"><span>[번역판 제목]</span></span>
-        <span class="ed-lang">[언어/나라]</span><span class="ed-year">[연도]</span>
-      </button>
-      <template id="ed-3"><h3 class="ed-title">[번역판 제목]</h3><dl class="facts"><dt>언어/나라</dt><dd>[언어/나라]</dd><dt>출판사</dt><dd>[출판사]</dd><dt>연도</dt><dd>[연도]</dd><dt>번역</dt><dd>[번역가]</dd></dl><p>[소개 한두 줄 — 작가님이 주신 내용으로]</p><p class="buy">[링크 — 작가님이 주신 링크]</p></template></li>
-      <li><button type="button" class="ed work book-blank-page" aria-expanded="false" aria-controls="ed-panel" data-ed="4">
-        <span class="cover"><span>[번역판 제목]</span></span>
-        <span class="ed-lang">[언어/나라]</span><span class="ed-year">[연도]</span>
-      </button>
-      <template id="ed-4"><h3 class="ed-title">[번역판 제목]</h3><dl class="facts"><dt>언어/나라</dt><dd>[언어/나라]</dd><dt>출판사</dt><dd>[출판사]</dd><dt>연도</dt><dd>[연도]</dd><dt>번역</dt><dd>[번역가]</dd></dl><p>[소개 한두 줄 — 작가님이 주신 내용으로]</p><p class="buy">[링크 — 작가님이 주신 링크]</p></template></li>
-      <li><button type="button" class="ed work book-blank-page" aria-expanded="false" aria-controls="ed-panel" data-ed="5">
-        <span class="cover"><span>[번역판 제목]</span></span>
-        <span class="ed-lang">[언어/나라]</span><span class="ed-year">[연도]</span>
-      </button>
-      <template id="ed-5"><h3 class="ed-title">[번역판 제목]</h3><dl class="facts"><dt>언어/나라</dt><dd>[언어/나라]</dd><dt>출판사</dt><dd>[출판사]</dd><dt>연도</dt><dd>[연도]</dd><dt>번역</dt><dd>[번역가]</dd></dl><p>[소개 한두 줄 — 작가님이 주신 내용으로]</p><p class="buy">[링크 — 작가님이 주신 링크]</p></template></li>
-      <li><button type="button" class="ed work book-blank-page" aria-expanded="false" aria-controls="ed-panel" data-ed="6">
-        <span class="cover"><span>[번역판 제목]</span></span>
-        <span class="ed-lang">[언어/나라]</span><span class="ed-year">[연도]</span>
-      </button>
-      <template id="ed-6"><h3 class="ed-title">[번역판 제목]</h3><dl class="facts"><dt>언어/나라</dt><dd>[언어/나라]</dd><dt>출판사</dt><dd>[출판사]</dd><dt>연도</dt><dd>[연도]</dd><dt>번역</dt><dd>[번역가]</dd></dl><p>[소개 한두 줄 — 작가님이 주신 내용으로]</p><p class="buy">[링크 — 작가님이 주신 링크]</p></template></li>
-      </ul>
-      <div id="ed-panel" class="ed-panel" hidden aria-live="polite"></div>
-    </section>
+  <!-- 소개·수록작 설명·분량·번역 언어: 문학동네 「Author Portfolio」(최은영, 2026-12 교정본, 고운대표 전달)를 옮긴 초안. 목차: docs/book-contents.md. 작가님·출판사 확인 전 -->
+  <article>
+  <section class="stage">
+    <span class="room-book work book-blank-page" aria-hidden="true"><span class="tome"><span class="cover"><span>백지 앞에서</span></span></span></span>
+    <div class="stage-text">
+      <h1 class="stage-title">백지 앞에서</h1>
+      <p class="stage-meta"><time datetime="2026-04-30">2026년 4월 30일</time> · 산문(첫 산문집) · 문학동네</p>
+      <p class="stage-line">거짓 없이, 감춤 없이, 후회 없이. 담대한 용기로 빛나는 순백의 글쓰기</p>
+      <blockquote class="book-excerpt"><p>[『백지 앞에서』 속 문장 — 작가님이 고른 한국어 원문]</p></blockquote>
+      <ul class="pills" aria-label="열쇠말"><li>연약함</li><li>나를 받아들이기</li><li>글쓰기</li><li>공감과 함께 지는 책임</li></ul>
+    </div>
   </section>
+  <section class="about-book" aria-labelledby="ab-h">
+    <h2 id="ab-h" class="side-label">소개</h2>
+    <div class="ab-body reveal">
+      <p>등단하고 13년 만에 펴낸 첫 산문집. 지금까지 말하지 않고 남겨 두었던 이야기들로 채웠다. 작가로서, 한 사람으로서 자신을 만들어 온 것들을 꺼내 보이고, 동물권과 세월호 참사 같은 사회의 문제로 시선을 넓히며 다른 존재와 이어져 있다는 감각을 일깨운다. 표제작 「백지 앞에서」는 삶을 움직이고 낫게 하는 글쓰기의 의미를 생각하게 한다.</p>
+      <p>소설에서 최은영은 슬픔과 불안, 사회의 불의가 관계를 어떻게 빚는지, 연민이 어떻게 사람을 잇고 상처를 낫게 하는지 탐구해 왔다. 첫 산문집에서는 시선을 안으로 돌려, 그 문학 세계를 만든 경험과 감정을 솔직하게 고백한다.</p>
+      <dl class="spec"><div><dt>출간</dt><dd>2026년 4월 30일, 문학동네</dd></div><div><dt>분량</dt><dd>한국어판 273쪽</dd></div><div><dt>서점</dt><dd>[서점 링크 — 작가님 확인 후]</dd></div></dl>
+      <p class="source-note">문학동네 작가 포트폴리오(영문)를 옮긴 초안입니다. (작가님 확인 전)</p>
+    </div>
+  </section>
+  <section class="contents" aria-labelledby="toc-h">
+    <h2 id="toc-h" class="side-label">실린 글</h2>
+    <ol class="story-list">
+        <li><h3>프롤로그 「버려진 일기장에게」</h3></li>
+        <li><h3>백지 앞에서</h3><p>자신의 재능을 오래 의심해 온 마음과 불확실했던 시간, 그리고 글쓰기가 어떻게 앞으로 나아가게 했는지를 적는다.</p></li>
+        <li><h3>당신이 더는 나를 원하지 않는다는 기분</h3></li>
+        <li><h3>긴 겨울</h3></li>
+        <li><h3>천천히 달리기</h3></li>
+        <li><h3>혼자 사는 연습</h3></li>
+        <li><h3>못생겼다는 느낌</h3></li>
+        <li><h3>그때의 은희들에게</h3></li>
+        <li><h3>174517</h3></li>
+        <li><h3>그날 이후</h3><p>세월호 참사 이후를 개인의 자리에서 돌아본다. 함께 겪은 비극은 계속해서 기억과 책임을 요청한다.</p></li>
+        <li><h3>인간과 동물 사이</h3></li>
+        <li><h3>에필로그 「나의 거의 모든 것」</h3></li>
+    </ol>
+  </section>
+  <section class="world" aria-labelledby="ed-h">
+    <h2 id="ed-h" class="side-label">여러 나라의 『백지 앞에서』</h2>
+    <p class="langs-soon"><b>출간 예정</b> 중국어(간체), 중국어(번체)</p>
+    <!-- 판본별 표지·출판사·링크를 작가님이 보내 주시면 book-shoko.html의 .editions 칸을 그대로 가져와 채운다 -->
+  </section>
+  </article>
+  <nav class="turn" aria-label="다른 책으로">
+    <a class="prev wall-faint-light" href="book-faint-light.html"><span class="work book-faint-light"><span class="cover"><span>아주 희미한 빛으로도</span></span></span><span class="turn-t"><small>앞선 책 · 2023</small>아주 희미한 빛으로도</span></a>
+  </nav>
 </main>
 <footer><nav class="footnav"><a href="works.html">작품</a><a href="news.html">소식</a><a href="about.html">소개</a><a href="contact.html">연락</a><a href="studio/" class="catdoor" aria-label="응접실"><img src="studio/assets/cat.png" alt="" width="16" height="14"></a></nav>© 최은영</footer>
 <script>
@@ -93,18 +84,5 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script>
-// 판본 누르면 아래에 설명 열기(같은 판본 다시 누르면 닫기)
-(function(){
-  var panel=document.getElementById('ed-panel');
-  document.querySelectorAll('.ed').forEach(function(b){b.addEventListener('click',function(){
-    var open=b.getAttribute('aria-expanded')==='true';
-    document.querySelectorAll('.ed').forEach(function(x){x.setAttribute('aria-expanded','false')});
-    if(open){panel.hidden=true;return;}
-    b.setAttribute('aria-expanded','true');
-    panel.innerHTML='';panel.appendChild(document.getElementById('ed-'+b.dataset.ed).content.cloneNode(true));
-    panel.hidden=false;
-  })});
-})();
-</script>
+<script src="book-open.js?v=2"></script>
 </body></html>
