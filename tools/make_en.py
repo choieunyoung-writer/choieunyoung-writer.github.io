@@ -20,7 +20,6 @@ M = [
  # ── 2026-12 개편: 문학동네 「Author Portfolio」(고운대표 전달 2026-12)의 영어 원문. 공식 영문 제목·발췌도 여기서 가져왔다 ──
  ('간결하고 꾸밈없는 문장으로, 동시대의 정치적 현실 속에 놓인 여성들의 삶을 가까이에서 그려 왔다. 소외된 삶을 또렷이 비추어 온 작품들은 열일곱 개 언어로 옮겨졌다.', 'She is known for her crisp, unembellished prose and for painting intimate portraits of women’s lives in a contemporary political setting. Throughout her career, she has written stories that bring marginalized lives into focus. Her works have been translated into seventeen languages.'),
  ('창가에 서서 먼 곳을 바라보는 소설가 최은영', 'Novelist Choi Eunyoung standing by a window, looking into the distance'),
- ('문학동네 작가 포트폴리오(영문)를 옮긴 초안입니다. (작가님 확인 전)', 'Text from the author portfolio by Munhakdongne. (pending the author’s confirmation)'),
  # 책 한 줄 / 소개
  ('거짓 없이, 감춤 없이, 후회 없이. 담대한 용기로 빛나는 순백의 글쓰기', 'An intimate and bold collection of essays that turns inward.'),
  ('시선을 자신의 안쪽으로 돌린 내밀하고 대담한 산문집. 소설 속 깊은 공감 뒤에 있던 경험과 두려움, 연약함을 꺼내어 보인다.', 'Very personal experiences, fears, and vulnerabilities behind her characteristic empathy.'),
@@ -186,6 +185,7 @@ M = [
  ('[작가 사진 — 저작권 확인 후]', '[Author photo — pending permission]'),
  ('[링크 — 작가님이 주신 링크]', '[Link — from the author]'),
  ('[매체 인용 — 허락 확인 후]', '[Press quote — pending permission]'),
+ ('교보문고 ↗', 'Kyobo ↗'), ('예스24 ↗', 'YES24 ↗'), ('알라딘 ↗', 'Aladin ↗'),
  ('[서점 링크 — 작가님 확인 후]', '[Bookshop link — pending confirmation]'),
  ('[한 줄 소개 — 작가님 확인 후]', '[One-line description — pending confirmation]'),
  ('[번역 출간 — 작가님 확인 후]', '[Translations — pending confirmation]'),
