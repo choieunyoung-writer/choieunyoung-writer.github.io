@@ -6,6 +6,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 PAGES = sorted(p for p in glob.glob('*.html'))
 M = [
+ # 포트폴리오 「Why it matters」
+ ('인물들은 복잡하고 때로 모순되며, 자기 마음을 다 말하지 못한다. 상실을 겪고, 뜻밖에 멀어지고, 하지 못한 말을 남긴다. 그러면서도 이 책은 공감으로 이어질 수 있는 자리를 남겨 둔다. 외로움을 누군가 알아볼 때의 안도, 이해받았다고 느끼게 하는 뜻밖의 다정함, 그러지 않으면 잃어버렸을 것을 붙잡아 두는 글쓰기.', 'Her characters are complicated, often contradictory, and do not fully articulate their feelings. They experience loss and unexpected distance from others. Things are left unsaid. The book also makes room for possible connection through empathy. It offers the relief of having one’s loneliness recognized, the unexpected kindness that makes someone feel understood, and the act of writing as a way to hold on to what might otherwise be lost.'),
+ ('전쟁으로 헤어진 영옥과 희자는 서로 다른 길을 걷고, 편지에 마음을 숨기는 사이 조금씩 멀어진다. 첫아이를 잃은 어머니 미선의 풀리지 않은 슬픔은 지연과의 거리가 되었다. 정치의 격변과 피란, 앞 세대의 선택이 뒤에 오는 사람들의 삶을 어떻게 빚는지, 그 속에서 여성들의 유대가 어떻게 쉴 곳과 힘이 되는지를 따라간다.', 'Separated by the Korean War, Young-ok and Hee-ja go different paths, and their relationship fades as they keep hiding their emotions in their letters. Misun’s unresolved grief after the death of her first child made her relationship with Ji-yeon distant. The novel traces how political upheaval, displacement, and the consequences of earlier generations’ choices shape the lives of their descendants, and how sisterly bonds offer refuge and strength.'),
+ ('시선은 가까운 관계에서 생기는 아픔과 오해를 넘어, 여성들의 삶을 빚는 계급과 젠더, 일터의 불평등으로 넓어진다. 사적으로만 보이는 관계가 더 큰 사회 구조 속에서 어떻게 만들어지는지, 읽고 쓰고 듣는 일이 어떻게 저항과 연대가 될 수 있는지를 보여 준다.', 'In this collection, her focus extends beyond the pain and misunderstandings that arise in intimate relationships to the class, gender, and workplace inequality shaping women’s lives. It demonstrates how seemingly private relationships are shaped by larger social structures, and how reading, writing, and listening can become forms of resistance and solidarity.'),
+ ('소설에서 최은영은 슬픔과 불안, 사회의 불의가 관계를 어떻게 빚는지, 연민이 어떻게 사람을 잇고 상처를 낫게 하는지 탐구해 왔다. 첫 산문집에서는 시선을 안으로 돌려, 그 문학 세계를 만든 경험과 감정을 솔직하게 고백한다.', 'Across her fiction, Choi explores how grief, insecurity, and social injustice shape relationships, and how compassion can create connection and heal wounds. In her first essay collection, she turns inward, honestly confessing the experiences and emotions that shaped her literary world.'),
+ ('문학동네 작가 포트폴리오와 책날개를 바탕으로 정리했습니다. (작가님 확인 전)', 'Compiled from the publisher’s author portfolio and book jackets. (pending the author’s confirmation)'),
+ # 수상: 포트폴리오의 공식 영문 상 이름
+ ('김만중문학상', 'Kim Man-jung Literary Award'), ('제11회 젊은작가상', '11th Munhakdongne Young Author Award'), ('제8회 젊은작가상', '8th Munhakdongne Young Author Award'), ('제5회 젊은작가상', '5th Munhakdongne Young Author Award'),
+ ('제8회 허균문학작가상', '8th Heo Gyun Literary Award'), ('<span class="w">「그 여름」</span>', '<span class="w">“The Summer”</span>'), ('<span class="w">「쇼코의 미소」</span>', '<span class="w">“Shoko’s Smile”</span>'), ('<span class="w">「아주 희미한 빛으로도」</span>', '<span class="w">“Even the Faintest Light”</span>'),
+ ('<span class="w">『아주 희미한 빛으로도』</span>', '<span class="w"><i>Even the Faintest Light</i></span>'), ('<span class="w">『밝은 밤』</span>', '<span class="w"><i>Bright Night</i></span>'), ('<span class="w">『내게 무해한 사람』</span>', '<span class="w"><i>Someone Who Can’t Hurt Me</i></span>'),
+ ('</span>작가세계 신인상', '</span>New Writers’ Award, Writer’s World'),
  # ── 2026-12 개편: 문학동네 「Author Portfolio」(고운대표 전달 2026-12)의 영어 원문. 공식 영문 제목·발췌도 여기서 가져왔다 ──
  ('간결하고 꾸밈없는 문장으로, 동시대의 정치적 현실 속에 놓인 여성들의 삶을 가까이에서 그려 왔다. 소외된 삶을 또렷이 비추어 온 작품들은 열일곱 개 언어로 옮겨졌다.', 'She is known for her crisp, unembellished prose and for painting intimate portraits of women’s lives in a contemporary political setting. Throughout her career, she has written stories that bring marginalized lives into focus. Her works have been translated into seventeen languages.'),
  ('창가에 서서 먼 곳을 바라보는 소설가 최은영', 'Novelist Choi Eunyoung standing by a window, looking into the distance'),
@@ -256,6 +267,25 @@ M = [
  ('작품', 'Books'), ('소식', 'News'), ('소개', 'About'), ('연락', 'Contact'),
  ('언어', 'Language'), ('최은영', 'Choi Eunyoung'),
 ]
+# 영어판에만: 포트폴리오의 공식 영어 발췌(한국어 쪽은 원문을 받은 뒤에 싣는다)
+EXCERPTS = {
+ 'book-shoko.html': [
+  ('People often say that out of sight means out of mind, or that affection—whether born of love or dislike—grows through frequent encounters. But it was different with Shoko. For her to call someone a friend, that person had to be someone who could never intrude upon her life, someone far away, beyond the reach of sight or sound.', '“Shoko’s Smile,” p. 17'),
+  ('Time passes, people leave, we become alone again. If we don’t accept that fact, memory erodes the present and exhausts the mind until it ages us and ails us.', '“Hanji and Youngju,” p. 165')],
+ 'book-bright-night.html': [
+  ('Great-grandmother had this talent of not fooling herself under any circumstances. Unfair things felt unfair, sad things felt sad, and loneliness was loneliness.', 'p. 54'),
+  ('I thought of all the nameless women who lent me their shoulders. Can’t imagine how exhausted she must be to sleep like this. Wouldn’t it be nice to make her just a tiny bit more comfortable. I thought sometimes it took just a small kindness to save someone. Both the person who leans and the person who lends her shoulder.', 'p. 300')],
+ 'book-faint-light.html': [
+  ('You wanted to write something like that. A text you once read and can never be you like before. A solid, powerful text nobody can logically defeat; a text that breaks the wall of the first sentence and moves forward, so existing text cannot be a barrier to what comes next; a text that transforms your deep, underlying sentiment and ideas into words so they can reach others.', '“Duty,” p. 52'),
+  ('Talking to Da-hee felt like swimming in warm ocean water. Everything was so natural, like water flowing around her body.', '“One Year,” p. 101')],
+ 'book-blank-page.html': [
+  ('So I write about my trivial stories. Not that those stories are extraordinary, but because they are intertwined with my true self. Because I believe your wounds, as well as mine, deserve respect.', '“The Feeling of Being Ugly,” p. 178'),
+  ('To me, how one views others’ death tells me how human one is. One’s attitude toward death is the attitude toward human beings. Grief is what makes us human and is a human right. How long one grieves, and how, depends on who does it.', '“After That Day,” p. 237')],
+}
+def excerpts(f):
+    q = ''.join(f'\n      <blockquote><p>{t}</p><footer>— {w}</footer></blockquote>' for t, w in EXCERPTS[f])
+    return f'<section class="from-book" aria-labelledby="fb-h">\n    <h2 id="fb-h" class="side-label">From the book</h2>\n    <div class="reveal">{q}\n    </div>\n  </section>\n  '
+
 def toggle(f, en):
     if en:
         return f'<div class="lang" aria-label="Language"><a href="../{f}" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true">·</span><a href="{f}" aria-current="true" lang="en">EN</a></div>'
@@ -281,6 +311,10 @@ for f in PAGES:
     en = en.replace('>@@KO@@<', '>한국어<').replace('@@NAME@@', '최은영')
     # 공식 영문이 없는 발췌·수록작은 빈 자리표시를 늘어놓지 않고 뺀다(영문을 받으면 M 표에 더하면 다시 나온다)
     en = re.sub(r'\s*<blockquote class="(?:room-quote|book-excerpt)[^"]*"><p>\[(?:(?!</blockquote>).)*</blockquote>', '', en, flags=re.S)
+    if f in EXCERPTS:
+        en = en.replace('<section class="world"', excerpts(f) + '<section class="world"', 1)
+    if f == 'book-harmless.html':  # 포트폴리오에 영문 제목이 있는 수록작은 한 편
+        en = re.sub(r'<ol class="story-list plain">.*?</ol>', '<ol class="story-list"><li><h3>The Summer</h3></li></ol>', en, flags=re.S)
     en = re.sub(r'<ol class="story-list plain">.*?</ol>', '<p>[Contents — English titles pending]</p>', en, flags=re.S)
     en = re.sub(r'\s*<li><h3>(?:[^<]*[가-힣\[][^<]*|Author’s afterword)</h3>.*?</li>', '', en)
     open('en/' + f, 'w').write(en)
