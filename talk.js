@@ -1,4 +1,5 @@
-// 상담톡: 화면 오른쪽 아래 단추를 누르면 자주 묻는 질문과 답이 열린다.
+// 희미한 빛: 화면 오른쪽 아래의 작은 빛을 누르면 자주 묻는 질문과 답이 열린다.
+// 이름은 『아주 희미한 빛으로도』에서 왔다. 눌러 보고 싶게 단추에는 글자를 적지 않는다(이름은 화면 읽기 프로그램에만 들린다).
 // AI가 아니다. 아래에 미리 적어 둔 답만 보여 주고, 아무것도 보내거나 저장하지 않는다. 글을 적는 칸도 없다.
 // 답은 홈페이지에 이미 있는 내용만 쓴다. 책·번역·소개·연락 쪽을 고치면 여기 답도 함께 고친다.
 // 영어판은 <html lang="en">을 보고 영어 답을 고른다(이 파일은 make_en.py의 M 표를 거치지 않는다).
@@ -23,7 +24,7 @@
 
   // q 질문, say 답, books 책 목록(kind 분류, lang 번역)과 눌렀을 때 갈 자리(at), go 이어지는 곳, next 다음에 보여 줄 질문
   var T=en?{
-    name:'Site guide',sub:'Automated',close:'Close',log:'Questions and answers',all:'See all questions',
+    name:'A Faint Light',label:'A Faint Light, site guide',close:'Close',log:'Questions and answers',all:'See all questions',
     greet:['This is an automated guide to Choi Eunyoung’s website. It only shows prepared answers; the author does not reply here.','Please choose a question.'],
     a:{
       begin:{q:'Which book should I read first?',say:['For readers new to her books, we begin with Shoko’s Smile, her first story collection.','At the top of the Books page, choose one of six prompts to see a book that suits it.'],go:['Go to the reading guide','works.html#guide-h'],next:['books','buy']},
@@ -34,7 +35,7 @@
       ask:{q:'Talks, interviews and permissions',say:['Contact details are coming soon.','This is an automated guide, so it cannot take or pass on enquiries.'],go:['Go to Contact','contact.html'],next:['author','books']}
     }
   }:{
-    name:'상담톡',sub:'자동 안내',close:'닫기',log:'질문과 답',all:'질문 모두 보기',
+    name:'희미한 빛',label:'희미한 빛, 홈페이지 안내',close:'닫기',log:'질문과 답',all:'질문 모두 보기',
     greet:['최은영 작가 홈페이지의 자동 안내입니다. 미리 적어 둔 답만 보여 드리며, 작가가 직접 답하지는 않습니다.','궁금한 것을 눌러 주세요.'],
     a:{
       begin:{q:'어떤 책부터 읽을까요?',say:['처음 읽는 분께는 첫 소설집 『쇼코의 미소』를 먼저 보여 드리고 있습니다.','‘작품’ 맨 위에서 여섯 가지 물음 가운데 하나를 누르면, 어울리는 책이 한 권 나옵니다.'],go:['책 고르기 안내로','works.html#guide-h'],next:['books','buy']},
@@ -42,7 +43,7 @@
       author:{q:'작가 소개',say:['최은영은 1984년 경기도 광명에서 태어난 소설가입니다. 2013년 『작가세계』 신인상에 중편소설 「쇼코의 미소」가 당선되며 작품 활동을 시작했습니다.','간결하고 꾸밈없는 문장으로, 동시대의 정치적 현실 속에 놓인 여성들의 삶을 가까이에서 그려 왔습니다.'],go:['소개 더 보기','about.html'],next:['books','begin']},
       world:{q:'번역된 책',say:['책마다 어떤 언어로 번역되었는지 모았습니다. 제목을 누르면 그 책의 번역 정보로 갑니다.'],books:'lang',at:'#ed-h',next:['buy','books']},
       buy:{q:'책은 어디서 사나요?',say:['책마다 교보문고, 예스24, 알라딘으로 가는 링크가 있습니다. 찾으시는 책을 눌러 주세요.'],books:'kind',at:'#shops',next:['world','begin']},
-      ask:{q:'강연·인터뷰·저작권 문의',say:['문의를 받을 연락처는 아직 준비 중입니다.','이 상담톡은 자동 안내라서 문의를 받거나 전해 드릴 수 없습니다.'],go:['연락 보기','contact.html'],next:['author','books']}
+      ask:{q:'강연·인터뷰·저작권 문의',say:['문의를 받을 연락처는 아직 준비 중입니다.','여기는 자동 안내라서 문의를 받거나 전해 드릴 수 없습니다.'],go:['연락 보기','contact.html'],next:['author','books']}
     }
   };
   var ALL=Object.keys(T.a);
@@ -52,13 +53,13 @@
   function icon(d){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
 
   var open=button('tk-open');
-  open.innerHTML=icon('M4 5h16v11.5h-8.5L7.5 20v-3.5H4zM8 9.2h8M8 12.4h5');
-  open.appendChild(el('span','',T.name));
+  open.innerHTML='<span class="tk-light" aria-hidden="true"><i></i></span>';
+  open.setAttribute('aria-label',T.label);
   open.setAttribute('aria-haspopup','dialog');
 
   // <dialog>를 쓰면 초점 가두기, Esc로 닫기, 닫은 뒤 단추로 돌아가기를 브라우저가 해 준다
   var box=el('dialog','tk'),head=el('div','tk-head'),title=el('p','tk-title',T.name),shut=button('tk-shut'),log=el('div','tk-log');
-  title.id='tk-title';title.appendChild(el('small','',T.sub));
+  title.id='tk-title';
   shut.setAttribute('aria-label',T.close);shut.innerHTML=icon('M6 6l12 12M18 6L6 18');
   log.tabIndex=-1;log.setAttribute('role','group');log.setAttribute('aria-label',T.log);
   head.appendChild(title);head.appendChild(shut);
@@ -116,6 +117,7 @@
 
   open.addEventListener('click',function(){
     if(!log.firstChild){turn(T.greet);ask(ALL)}
+    open.classList.add('tk-seen'); // 한 번 눌러 본 빛은 더 반짝이지 않고 켜져 있는다
     box.showModal();log.focus({preventScroll:true});
   });
   shut.addEventListener('click',function(){box.close()});
