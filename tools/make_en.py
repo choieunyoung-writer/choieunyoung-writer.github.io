@@ -249,6 +249,7 @@ M = [
  ('문학동네', 'Munhakdongne'),
  ('전체 서지 보기', 'Full bibliography'),
  ('모든 작품 →', 'All books →'),
+ ('>작품 목록</h2>', '>All books</h2>'),
  ('← 작품 목록', '← All books'),
  ('출간 연도순', 'By year'),
  ('[작품명]', '[Title]'), ('[연도]', '[Year]'), ('[출간일]', '[Date]'), ('[출판사]', '[Publisher]'),

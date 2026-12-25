@@ -372,7 +372,7 @@ html[lang="en"] .kicker-dark,html[lang="en"] .label,html[lang="en"] h2{letter-sp
 .awards li{padding:3px 0;line-height:1.6}
 .awards .y{display:inline-block;min-width:3.2em;color:var(--soft);font-variant-numeric:tabular-nums}
 .awards-note{margin:8px 0 0;font-size:.8rem;color:var(--soft)}
-.ph{color:var(--soft);font-size:.85em}
+.ph{color:var(--soft);font-size:max(.85em,.75rem)}
 .ed-more{cursor:default}
 .ed-more .cover{background:repeating-linear-gradient(135deg,#F6F3F2 0 10px,#FBF9F8 10px 20px)!important;color:var(--soft);justify-content:center;align-items:center;font-size:1.6rem;box-shadow:inset 0 0 0 1px var(--line)}
 /* 소개: 작가 사진 */
@@ -650,7 +650,7 @@ html[lang="en"] :is(.entry h3,.book-title,.ed-panel .ed-title){font-style:italic
   .hall-bench{display:none}
   .tome{--d:14px}
   .tag{padding-top:24px}.tag::before{height:11px}
-  .tag .t{font-size:.7rem;letter-spacing:-.02em}
+  .tag .t{font-size:.75rem;letter-spacing:-.045em}
   .ledge .work:nth-child(3n+1) .tag::before{left:-60px}.ledge .work:nth-child(3n) .tag::before{right:-60px}
   .hall-sun{width:150vw;height:82%;left:-4%}.hall-leaves{width:150vw;height:80%;left:-24%}
   .hall-down{bottom:10px}.hall-down::after{height:18px}
@@ -706,7 +706,7 @@ html[lang="en"] :is(.entry h3,.book-title,.ed-panel .ed-title){font-style:italic
 .room.book-faint-light .room-book::before{background:rgb(6 16 26 / .6)}
 .room-text{max-width:35em}
 .room-year{margin:0;display:flex;align-items:center;gap:16px;font-family:var(--latin);font-weight:400;font-size:clamp(1.3rem,1.1rem + .8vw,1.8rem);line-height:1;letter-spacing:.04em}
-.room-new{font-family:"Noto Serif KR",serif;font-size:.74rem;letter-spacing:.14em;border:1px solid currentColor;border-radius:999px;padding:6px 12px 7px}
+.room-new{font-family:"Noto Serif KR",serif;font-size:.76rem;letter-spacing:.14em;border:1px solid currentColor;border-radius:999px;padding:6px 12px 7px}
 .room h3{margin:clamp(14px,2vw,22px) 0 0;font-weight:400;line-height:1.28;letter-spacing:-.01em;font-size:clamp(2rem,1.3rem + 2.9vw,3.7rem)}
 .room h3 a{color:inherit;text-decoration:none}
 .room-meta{margin:12px 0 0;font-size:.9rem;color:var(--sub);letter-spacing:.04em}
@@ -882,3 +882,8 @@ html[lang="en"] .tag .t{min-height:2.5em;text-wrap:balance}
 .from-book blockquote+blockquote{margin-top:clamp(40px,4.5vw,64px)}
 .from-book blockquote p{margin:0;font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);line-height:1.6}
 .from-book blockquote footer{margin:14px 0 0;padding:0;border:0;background:none;text-align:left;letter-spacing:0;font-size:.9rem;color:var(--soft)}
+/* 누르는 영역 넓히기(보이는 자리는 그대로): 언어 바꾸기, 아래쪽 메뉴 */
+.lang a{display:inline-block;padding:9px 7px;margin:-9px -7px;min-width:18px;text-align:center}
+.footnav{flex-wrap:wrap}
+.footnav a{display:inline-block;padding:10px 8px;margin:-10px -8px}
+.footnav .catdoor{padding:10px 8px;margin:-10px -8px}
