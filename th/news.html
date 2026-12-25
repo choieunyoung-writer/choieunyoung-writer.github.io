@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th" class="x-th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ข่าวสาร | ชเวอึนย็อง</title>
+<meta name="description" content="ข่าวการบรรยาย การอ่าน และกิจกรรมของนักเขียน ชเวอึนย็อง">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="ข่าวสาร | ชเวอึนย็อง">
+<meta property="og:description" content="ข่าวการบรรยาย การอ่าน และกิจกรรมของนักเขียน ชเวอึนย็อง">
+<meta property="og:url" content="https://www.choieunyoung.net/th/news.html">
+<meta property="og:image" content="https://www.choieunyoung.net/images/author-munjang.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://www.choieunyoung.net/th/news.html">
+<link rel="stylesheet" href="../style.css?v=50">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-news">
+<a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+<header class="sitehead">
+  <a class="brand" href="index.html">ชเวอึนย็อง</a>
+  <nav class="menu" aria-label="เมนูหลัก"><a href="works.html">ผลงาน</a><a href="news.html" aria-current="page">ข่าวสาร</a><a href="about.html">ประวัติ</a><a href="contact.html">ติดต่อ</a></nav>
+  <div class="lang" aria-label="Language"><a href="../news.html" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true">·</span><a href="../en/news.html" lang="en" hreflang="en">EN</a><span aria-hidden="true">·</span><details class="more-langs"><summary aria-label="Language" data-on><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg><span lang="th">ไทย</span></summary><ul><li><a href="../ja/news.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-hans/news.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="../zh-hant/news.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="../es/news.html" lang="es" hreflang="es">Español</a></li><li><a href="../it/news.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../pt/news.html" lang="pt" hreflang="pt">Português</a></li><li><a href="../pl/news.html" lang="pl" hreflang="pl">Polski</a></li><li><a href="../ru/news.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="../tr/news.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../el/news.html" lang="el" hreflang="el">Ελληνικά</a></li><li><a href="../ar/news.html" lang="ar" hreflang="ar">العربية</a></li><li><a href="../vi/news.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="news.html" aria-current="true" lang="th">ไทย</a></li><li><a href="../mn/news.html" lang="mn" hreflang="mn">Монгол</a></li></ul></details></div>
+</header>
+<main id="content" class="panel">
+  <h1 class="visually-hidden">ข่าวสาร</h1>
+  <section class="wrap">
+    <!-- 공유 구글 캘린더(고운대표 2026-10-16): 캘린더 ID를 data-cal에 넣으면 아래 문장 자리에 일정이 자동으로 뜬다.
+         인터뷰·리뷰 목록은 실을 링크가 생기면 다시 넣는다(목록 모양은 style.css .news, .newslist). -->
+    <div class="cal reveal" data-cal="" data-tz="Asia/Seoul">
+      <p class="soon">อยู่ระหว่างการจัดเตรียม</p>
+    </div>
+  </section>
+</main>
+<footer><nav class="footnav"><a href="works.html">ผลงาน</a><a href="news.html">ข่าวสาร</a><a href="about.html">ประวัติ</a><a href="contact.html">ติดต่อ</a></nav>© ชเวอึนย็อง</footer>
+<script>
+// 스크롤하면 은은하게 나타나기. 움직임을 꺼 둔 사용자에겐 CSS에서 바로 보이게 처리.
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+// 공유 구글 캘린더 붙이기: data-cal에 캘린더 ID가 있으면 일정 목록(agenda)으로 보여 준다
+(function(){
+  var box=document.querySelector('.cal'); if(!box) return;
+  var id=(box.dataset.cal||'').trim(); if(!id) return;
+  var tz=box.dataset.tz||'Asia/Seoul', en=document.documentElement.lang==='en';
+  var q='src='+encodeURIComponent(id)+'&ctz='+encodeURIComponent(tz)+'&mode=AGENDA&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&showNav=1&wkst=1&bgcolor=%23ffffff&hl='+(en?'en':'ko');
+  box.innerHTML='<iframe title="'+(en?'Events calendar':'일정 캘린더')+'" src="https://calendar.google.com/calendar/embed?'+q+'" loading="lazy"></iframe>'
+    +'<p class="cal-sub"><a href="https://calendar.google.com/calendar/u/0?cid='+encodeURIComponent(btoa(id))+'" target="_blank" rel="noopener">'+(en?'Add to my Google Calendar ↗':'내 구글 캘린더에 추가 ↗')+'</a></p>';
+})();
+</script>
+<script src="talk-text.js?v=1"></script>
+<script src="../talk.js?v=2"></script>
+</body></html>

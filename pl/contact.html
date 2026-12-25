@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl" class="x-latin"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kontakt | Choi Eunyoung</title>
+<meta name="description" content="Kontakt z pisarką Choi Eunyoung.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Kontakt | Choi Eunyoung">
+<meta property="og:description" content="Kontakt z pisarką Choi Eunyoung.">
+<meta property="og:url" content="https://www.choieunyoung.net/pl/contact.html">
+<meta property="og:image" content="https://www.choieunyoung.net/images/author-munjang.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://www.choieunyoung.net/pl/contact.html">
+<link rel="stylesheet" href="../style.css?v=50">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-contact">
+<a class="skip-link" href="#content">Przejdź do treści</a>
+<header class="sitehead">
+  <a class="brand" href="index.html">Choi Eunyoung</a>
+  <nav class="menu" aria-label="Menu główne"><a href="works.html">Książki</a><a href="news.html">Aktualności</a><a href="about.html">O autorce</a><a href="contact.html" aria-current="page">Kontakt</a></nav>
+  <div class="lang" aria-label="Language"><a href="../contact.html" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true">·</span><a href="../en/contact.html" lang="en" hreflang="en">EN</a><span aria-hidden="true">·</span><details class="more-langs"><summary aria-label="Language" data-on><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg><span lang="pl">Polski</span></summary><ul><li><a href="../ja/contact.html" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-hans/contact.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="../zh-hant/contact.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="../es/contact.html" lang="es" hreflang="es">Español</a></li><li><a href="../it/contact.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../pt/contact.html" lang="pt" hreflang="pt">Português</a></li><li><a href="contact.html" aria-current="true" lang="pl">Polski</a></li><li><a href="../ru/contact.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="../tr/contact.html" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../el/contact.html" lang="el" hreflang="el">Ελληνικά</a></li><li><a href="../ar/contact.html" lang="ar" hreflang="ar">العربية</a></li><li><a href="../vi/contact.html" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="../th/contact.html" lang="th" hreflang="th">ไทย</a></li><li><a href="../mn/contact.html" lang="mn" hreflang="mn">Монгол</a></li></ul></details></div>
+</header>
+<main id="content" class="panel">
+  <h1 class="visually-hidden">Kontakt</h1>
+  <section class="wrap">
+    <div class="contact reveal">
+      <!-- 공개 연락처는 고운대표가 정한 뒤 넣는다(2026-12-26 이메일을 뺌) -->
+      <p class="soon">Strona w przygotowaniu</p>
+    </div>
+  </section>
+</main>
+<footer><nav class="footnav"><a href="works.html">Książki</a><a href="news.html">Aktualności</a><a href="about.html">O autorce</a><a href="contact.html">Kontakt</a></nav>© Choi Eunyoung</footer>
+<script>
+// 스크롤하면 은은하게 나타나기. 움직임을 꺼 둔 사용자에겐 CSS에서 바로 보이게 처리.
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="talk-text.js?v=1"></script>
+<script src="../talk.js?v=2"></script>
+</body></html>

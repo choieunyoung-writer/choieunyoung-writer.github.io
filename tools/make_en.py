@@ -1,7 +1,8 @@
 """한국어 페이지에서 영어판(en/)을 다시 만든다. 기계 번역이 아니라 아래 표에 있는 문구만 바꾼다.
 새 한국어 문구가 생기면 M 표에 영어를 더하고 다시 실행: python3 tools/make_en.py
 실행 끝에 영어판에 남은 한글을 보여 준다(있으면 표에 추가)."""
-import re, glob, os
+import re, glob, os, json
+from langs import toggle
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 SITE = 'https://www.choieunyoung.net/'
@@ -18,6 +19,25 @@ def robots(t, is_open):
     t = re.sub(r'<meta name="robots"[^\n]*\n', '', t)
     return t if is_open else t.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
 M = [
+ # 검색에 보이는 제목과 설명(2026-12-26). 긴 문장이라 다른 줄보다 먼저 바꾼다
+ ('최은영의 첫 소설집 『쇼코의 미소』(문학동네, 2016). 책 소개와 수록작, 번역 출간된 언어, 서점 링크를 볼 수 있습니다.', 'Shoko’s Smile (Munhakdongne, 2016), Choi Eunyoung’s first story collection. Contents, translations and where to buy.'),
+ ('최은영의 두 번째 소설집 『내게 무해한 사람』(문학동네, 2018). 책 소개와 수록작, 번역 출간된 언어, 서점 링크를 볼 수 있습니다.', 'Someone Who Can’t Hurt Me (Munhakdongne, 2018), Choi Eunyoung’s second story collection. Contents, translations and where to buy.'),
+ ('최은영의 세 번째 소설집 『아주 희미한 빛으로도』(문학동네, 2023). 책 소개와 수록작, 번역 출간된 언어, 서점 링크를 볼 수 있습니다.', 'Even the Faintest Light (Munhakdongne, 2023), Choi Eunyoung’s third story collection. Contents, translations and where to buy.'),
+ ('최은영의 첫 장편소설 『밝은 밤』(문학동네, 2021). 여성 4대의 이야기. 책 소개와 인물, 번역 출간된 언어, 서점 링크를 볼 수 있습니다.', 'Bright Night (Munhakdongne, 2021), Choi Eunyoung’s first novel, follows four generations of women. Characters, translations and where to buy.'),
+ ('최은영의 짧은 소설집 『애쓰지 않아도』(마음산책, 2022). 김세희의 그림이 함께 실려 있습니다. 책 소개와 수록작, 서점 링크를 볼 수 있습니다.', '@@EFF@@ (Maumsanchaek, 2022), Choi Eunyoung’s short fiction, with illustrations. About the book and where to buy.'),
+ ('최은영의 첫 산문집 『백지 앞에서』(문학동네, 2026). 책 소개와 실린 글, 서점 링크를 볼 수 있습니다.', 'Before a Blank Page (Munhakdongne, 2026), Choi Eunyoung’s first essay collection. About the book and where to buy.'),
+ ('소설가 최은영 공식 홈페이지', 'Choi Eunyoung | Official Website of the Korean Novelist'),
+ ('소설가 최은영 작가의 공식 홈페이지. 『쇼코의 미소』, 『내게 무해한 사람』, 『밝은 밤』, 『애쓰지 않아도』, 『아주 희미한 빛으로도』, 『백지 앞에서』를 소개합니다.', 'The official website of Korean novelist Choi Eunyoung, author of Shoko’s Smile, Bright Night and Even the Faintest Light.'),
+ ('최은영 작가 소개 | 소설가 최은영', 'About Choi Eunyoung | Korean Novelist'),
+ ('소설가 최은영의 프로필. 1984년 경기도 광명에서 태어나 2013년 『작가세계』 신인상으로 작품 활동을 시작했습니다. 수상 내역과 작품 세계를 소개합니다.', 'A profile of Korean novelist Choi Eunyoung, born in Gwangmyeong in 1984 and first published in 2013: her awards and her work.'),
+ ('최은영 작품 목록 | 소설집·장편소설·산문집', 'Books by Choi Eunyoung | Stories, Novel and Essays'),
+ ('최은영 작가의 책 여섯 권을 출간 연도순으로 모았습니다. 처음 읽는 분을 위한 책 고르기 안내와 번역된 언어도 볼 수 있습니다.', 'All six books by Choi Eunyoung in order of publication, with a guide for new readers and the languages they are translated into.'),
+ ('쇼코의 미소 | 최은영 소설집', 'Shoko’s Smile | Stories by Choi Eunyoung'),
+ ('내게 무해한 사람 | 최은영 소설집', 'Someone Who Can’t Hurt Me | Stories by Choi Eunyoung'),
+ ('아주 희미한 빛으로도 | 최은영 소설집', 'Even the Faintest Light | Stories by Choi Eunyoung'),
+ ('밝은 밤 | 최은영 장편소설', 'Bright Night | A Novel by Choi Eunyoung'),
+ ('애쓰지 않아도 | 최은영 짧은 소설', '@@EFF@@ | Short Fiction by Choi Eunyoung'),
+ ('백지 앞에서 | 최은영 산문집', 'Before a Blank Page | Essays by Choi Eunyoung'),
  # 책 고르기 안내(works.html 맨 위). 영어 제목이 없는 책은 한국어 제목 그대로 둔다
  ('>어떤 책부터 읽을까요?<', '>Where would you like to begin?<'),
  ('>처음 읽는다면<', '>If you are new to her books<'), ('>긴 이야기를 읽고 싶다면<', '>If you want a long story<'),
@@ -308,17 +328,29 @@ def excerpts(f):
     q = ''.join(f'\n      <blockquote><p>{t}</p><footer>— {w}</footer></blockquote>' for t, w in EXCERPTS[f])
     return f'<section class="from-book" aria-labelledby="fb-h">\n    <h2 id="fb-h" class="side-label">From the book</h2>\n    <div class="reveal">{q}\n    </div>\n  </section>\n  '
 
-def toggle(f, en):
-    if en:
-        return f'<div class="lang" aria-label="Language"><a href="../{f}" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true">·</span><a href="{f}" aria-current="true" lang="en">EN</a></div>'
-    return f'<div class="lang" aria-label="언어"><a href="{f}" aria-current="true" lang="ko">한국어</a><span aria-hidden="true">·</span><a href="en/{f}" lang="en" hreflang="en">EN</a></div>'
+# 검색 등록 확인 코드. 구글 서치 콘솔과 네이버 서치어드바이저가 준 값만 넣는다. 비어 있으면 아무것도 넣지 않는다
+VERIFY = {'google-site-verification': '', 'naver-site-verification': ''}
+# 책 쪽의 책 정보(검색이 읽는 것): 제목, 갈래, 출판사, 나온 해. 쪽에 적힌 것과 같아야 한다
+BOOK_LD = {
+ 'book-shoko.html': ('쇼코의 미소', '소설집', '문학동네', '2016'), 'book-harmless.html': ('내게 무해한 사람', '소설집', '문학동네', '2018'),
+ 'book-bright-night.html': ('밝은 밤', '장편소설', '문학동네', '2021'), 'book-effortless.html': ('애쓰지 않아도', '짧은 소설집', '마음산책', '2022'),
+ 'book-faint-light.html': ('아주 희미한 빛으로도', '소설집', '문학동네', '2023'), 'book-blank-page.html': ('백지 앞에서', '산문집', '문학동네', '2026'),
+}
+def book_ld(f, page):
+    t, g, p, y = BOOK_LD[f]
+    d = {'@context': 'https://schema.org', '@type': 'Book', '@id': url(f) + '#book', 'name': t, 'url': url(f), 'inLanguage': 'ko', 'genre': g, 'datePublished': y,
+         'author': {'@type': 'Person', '@id': SITE + '#author', 'name': '최은영', 'url': SITE}, 'publisher': {'@type': 'Organization', 'name': p}}
+    m = re.search(r'og:image" content="([^"]+)"', page)
+    if m: d['image'] = m[1]
+    return '<script type="application/ld+json">\n' + json.dumps(d, ensure_ascii=False) + '\n</script>\n'
+
 os.makedirs('en', exist_ok=True)
 for f in PAGES:
     ko = open(f).read()
     # 한국어 쪽: 언어 줄과 hreflang을 이 파일 이름에 맞게
-    ko = re.sub(r'<div class="lang".*?</div>', toggle(f, False), ko, flags=re.S)
+    ko = re.sub(r'<div class="lang".*?</div>', toggle(f), ko, flags=re.S)
     if '<div class="lang"' not in ko:
-        ko = ko.replace('</nav>\n</header>', '</nav>\n  ' + toggle(f, False) + '\n</header>', 1)
+        ko = ko.replace('</nav>\n</header>', '</nav>\n  ' + toggle(f) + '\n</header>', 1)
     # 검색·공유용 주소: 대표 주소(canonical), 한국어·영어 짝, 공유 그림은 모두 실제 주소로 적는다
     ko = re.sub(r'<link rel="(?:alternate" hreflang="ko"|canonical")[^\n]*\n', '', ko)
     ko = re.sub(r'<meta property="og:url"[^\n]*\n', '', ko)
@@ -327,18 +359,24 @@ for f in PAGES:
     alt = f'<link rel="alternate" hreflang="ko" href="{url(f)}"><link rel="alternate" hreflang="en" href="{url(f, True)}">\n' if f in OPEN and f in OPEN_EN else ''
     ko = robots(ko, f in OPEN)
     ko = ko.replace('<link rel="stylesheet"', alt + f'<link rel="canonical" href="{url(f)}">\n<link rel="stylesheet"', 1)
+    if f in BOOK_LD:
+        ko = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', ko, flags=re.S)
+        ko = ko.replace('</head>', book_ld(f, ko) + '</head>', 1)
+    if f == 'index.html':
+        ko = re.sub(r'<meta name="(?:google|naver)-site-verification"[^\n]*\n', '', ko)
+        ko = ko.replace('<title>', ''.join(f'<meta name="{k}" content="{v}">\n' for k, v in VERIFY.items() if v) + '<title>', 1)
     open(f, 'w').write(ko)
     en = ko.replace('<html lang="ko">', '<html lang="en">')
     en = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|talk\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', en)
-    en = en.replace(toggle(f, False), toggle(f, True))
+    en = en.replace(toggle(f), toggle(f, 'en', 'Language', 'More languages'))
     en = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', en, flags=re.S)  # 홈페이지 이름 정보는 대표 주소인 한국어 첫 화면에만
     en = en.replace(f'<link rel="canonical" href="{url(f)}">', f'<link rel="canonical" href="{url(f, True)}">').replace(f'og:url" content="{url(f)}"', f'og:url" content="{url(f, True)}"')
-    en = en.replace('>한국어<', '>@@KO@@<')
+    en = en.replace(toggle(f, 'en', 'Language', 'More languages'), '@@LANG@@')
     # 히어로 아래 줄: 영어판에서는 한글 이름을 함께 보여 준다
     en = en.replace('<span lang="en">Choi Eunyoung</span>', '<span lang="ko">@@NAME@@</span>')
     for k, v in M:
         en = en.replace(k, v)
-    en = en.replace('>@@KO@@<', '>한국어<').replace('@@NAME@@', '최은영').replace('@@EFF@@', '애쓰지 않아도')
+    en = en.replace('@@LANG@@', toggle(f, 'en', 'Language', 'More languages')).replace('@@NAME@@', '최은영').replace('@@EFF@@', '애쓰지 않아도')
     # 공식 영문이 없는 발췌·수록작은 빈 자리표시를 늘어놓지 않고 뺀다(영문을 받으면 M 표에 더하면 다시 나온다)
     en = re.sub(r'\s*<blockquote class="(?:room-quote|book-excerpt)[^"]*"><p>\[(?:(?!</blockquote>).)*</blockquote>', '', en, flags=re.S)
     if f in EXCERPTS:

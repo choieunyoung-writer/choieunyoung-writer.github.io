@@ -5,7 +5,7 @@
   if(!document.body.animate)return;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
   var busy=false,layer=null,hidden=null,go=null,texts={};
-  var en=document.documentElement.lang==='en',AUTHOR=en?'Choi Eunyoung':'최은영';
+  var en=document.documentElement.lang==='en',AUTHOR=((document.querySelector('.brand')||{}).textContent||'').trim()||'최은영';
 
   function coverFor(a){
     return a.querySelector('.cover')||
@@ -68,10 +68,10 @@
       P[5].classList.add('bo-chapter');put(P[5],'b','',m?m[1]:o.title);
       P[6].classList.add('bo-text');put(P[6],'p','',o.quote);put(P[6],'span','',o.from);
     }else{ // 발췌가 없는 책은 차례에서 펼쳐진다
-      linePage(P[2],o);
+      (hasToc?linePage:titlePage)(P[2],o);
       titlePage(P[4],o);
       P[5].classList.add('bo-chapter');put(P[5],'b','',o.title);
-      if(hasToc)tocPage(P[6],o);
+      (hasToc?tocPage:linePage)(P[6],o); // 차례도 없으면 한 줄 소개에서 펼쳐진다
     }
     P[3].classList.add('bo-foot');put(P[3],'span','',o.title);
     P.forEach(fit);

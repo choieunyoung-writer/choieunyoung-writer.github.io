@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 홈페이지 점검. 올리기 전에 돌린다: node tools/check.js
 // 홈페이지로 실제 나가는 쪽만 본다(_config.yml에서 뺀 파일은 여기서도 404). 문제가 있으면 어디인지 보여 주고 1로 끝난다.
+// 나눠 돌리기: node tools/check.js ko (한국어·영어) / node tools/check.js langs (다른 언어). 두 개를 함께 돌리면 빨리 끝난다.
 // 필요한 것: node, python3, playwright(npm i -g playwright). 크롬이 깔려 있으면 브라우저를 따로 받지 않아도 된다.
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
@@ -17,8 +18,11 @@ const EXCLUDE = read('_config.yml').split(/^exclude:/m)[1].split('\n')
   .map(l => (/^\s*-\s*"?([^"#\s]+)"?/.exec(l) || [])[1]).filter(Boolean);
 const hidden = rel => /(^|\/)[._]/.test(rel) ||
   EXCLUDE.some(p => p[0] === '*' ? rel.endsWith(p.slice(1)) : rel === p || rel.startsWith(p + '/'));
-const PAGES = [...fs.readdirSync(ROOT), ...fs.readdirSync(path.join(ROOT, 'en')).map(f => 'en/' + f)]
-  .filter(f => f.endsWith('.html') && !hidden(f));
+const ONLY = process.argv[2] || ''; // '' 모두, 'ko' 한국어·영어, 'langs' 다른 언어
+const LANGS = fs.readdirSync(path.join(__dirname, 'lang')).map(f => f.replace(/\.json$/, '')).filter(d => fs.existsSync(path.join(ROOT, d)));
+const MAIN = [...fs.readdirSync(ROOT), ...fs.readdirSync(path.join(ROOT, 'en')).map(f => 'en/' + f)].filter(f => f.endsWith('.html') && !hidden(f));
+const OTHER = LANGS.flatMap(d => fs.readdirSync(path.join(ROOT, d)).map(f => d + '/' + f)).filter(f => f.endsWith('.html') && !hidden(f));
+const PAGES = [...(ONLY === 'langs' ? [] : MAIN), ...(ONLY === 'ko' ? [] : OTHER)];
 
 // ── 이 폴더를 보여 주는 작은 서버
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png' };
@@ -50,21 +54,27 @@ function checkSearch() {
     const unfinished = text.match(/\[[^\]\n]{2,}\]|작가님 확인 전|준비 중|pending/);
     if (open && unfinished) bad('검색', `${f}: 검색에 내는 쪽에 미완성 표시 "${unfinished[0]}"`);
   }
-  for (const u of map) if (!PAGES.includes(u.replace(SITE, '').replace(/(^|\/)$/, '$1index.html'))) bad('검색', `사이트맵에 없는 쪽이 있음: ${u}`);
+  for (const u of map) if (![...MAIN, ...OTHER].includes(u.replace(SITE, '').replace(/(^|\/)$/, '$1index.html'))) bad('검색', `사이트맵에 없는 쪽이 있음: ${u}`);
   if (/^Disallow: \/\s*$/m.test(read('robots.txt'))) bad('검색', 'robots.txt가 검색을 모두 막고 있음');
 }
 
-// ── 2. 영어판: 한국어 쪽을 고친 뒤 make_en.py를 돌렸는지(임시 폴더에서 다시 만들어 견준다)
+// ── 2. 영어판과 다른 언어판: 한국어 쪽을 고친 뒤 make_en.py, make_langs.py를 돌렸는지(임시 폴더에서 다시 만들어 견준다)
 function checkEnglish() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'check-en-'));
   try {
     fs.mkdirSync(path.join(tmp, 'tools'));
-    fs.copyFileSync(path.join(__dirname, 'make_en.py'), path.join(tmp, 'tools/make_en.py'));
+    for (const f of ['make_en.py', 'make_langs.py', 'langs.py']) fs.copyFileSync(path.join(__dirname, f), path.join(tmp, 'tools', f));
+    fs.cpSync(path.join(__dirname, 'lang'), path.join(tmp, 'tools/lang'), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'talk.js'), path.join(tmp, 'talk.js'));
     const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
     for (const f of files) fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f));
     execFileSync('python3', [path.join(tmp, 'tools/make_en.py')], { stdio: 'pipe' });
     for (const f of [...files, ...files.map(f => 'en/' + f), 'sitemap.xml'])
       if (!fs.existsSync(path.join(ROOT, f)) || read(f) !== fs.readFileSync(path.join(tmp, f), 'utf8')) bad('영어판', `${f}: 다시 만들어야 함 → python3 tools/make_en.py`);
+    const said = execFileSync('python3', [path.join(tmp, 'tools/make_langs.py')], { encoding: 'utf8' });
+    said.split('\n').filter(l => /문구 [1-9]|남은 한글 \{/.test(l)).forEach(l => bad('영어판', '번역이 빠짐: ' + l.slice(0, 160)));
+    for (const d of LANGS) for (const f of fs.readdirSync(path.join(tmp, d)))
+      if (!fs.existsSync(path.join(ROOT, d, f)) || read(d + '/' + f) !== fs.readFileSync(path.join(tmp, d, f), 'utf8')) bad('영어판', `${d}/${f}: 다시 만들어야 함 → python3 tools/make_langs.py`);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
@@ -72,9 +82,12 @@ function checkEnglish() {
 const links = new Map();
 function pageJobs(browser, base) {
   const views = [320, 390, 768, 1024, 1366, 1920].map(w => [w, 'reduce']).concat([[390, 'no-preference'], [1366, 'no-preference']]);
-  return views.map(([width, reducedMotion]) => async () => {
+  // 다른 언어는 꾸밈이 같으므로 가장 좁은 폰과 PC만 본다. 언어를 나눠 함께 돌린다
+  const jobs = views.map(v => [...v, PAGES.filter(f => MAIN.includes(f))]);
+  for (const d of LANGS) for (const v of [[320, 'reduce'], [1366, 'reduce']]) jobs.push([...v, PAGES.filter(f => f.startsWith(d + '/'))]);
+  return jobs.filter(j => j[2].length).map(([width, reducedMotion, pages]) => async () => {
     const ctx = await browser.newContext({ viewport: { width, height: width === 1366 ? 650 : 850 }, reducedMotion });
-    for (const f of PAGES) {
+    for (const f of pages) {
       const page = await ctx.newPage(), err = [];
       page.on('pageerror', e => err.push('스크립트 오류 ' + e.message));
       page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) err.push('없는 파일 ' + r.url().slice(base.length)); });
@@ -142,10 +155,10 @@ function phoneJobs(browser, base) {
 }
 
 // ── 5. 책 넘김: 여섯 권·두 언어·두 크기에서 종이 일곱 쪽에 글이 찍히고 넘치지 않는지, 누르고 들어가는 흐름
-const BOOKS = PAGES.filter(f => /^book-/.test(f));
+const BOOKS = MAIN.filter(f => /^book-/.test(f));
 function bookJobs(browser, base) {
   const jobs = [];
-  for (const [width, height] of [[1366, 768], [360, 740]]) for (const dir of ['', 'en/']) jobs.push(async () => {
+  for (const [width, height] of [[1366, 768], [360, 740]]) for (const dir of [...(ONLY === 'langs' ? [] : ['', 'en/']), ...(ONLY === 'ko' ? [] : LANGS.map(d => d + '/'))]) jobs.push(async () => {
     const page = await browser.newPage({ viewport: { width, height } });
     page.on('pageerror', e => bad('책 넘김', `${dir}index.html (너비 ${width}): ${e.message}`));
     for (const f of BOOKS) {
@@ -167,7 +180,7 @@ function bookJobs(browser, base) {
     }
     await page.close();
   });
-  jobs.push(async () => {
+  if (ONLY !== 'langs') jobs.push(async () => {
     const step = async (name, fn) => { try { if (await fn() === false) bad('책 넘김', name); } catch (e) { bad('책 넘김', `${name} (${e.message.split('\n')[0]})`); } };
     const [a, b] = BOOKS, page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
     await page.goto(base + 'index.html'); await page.waitForTimeout(900);
@@ -184,7 +197,7 @@ function bookJobs(browser, base) {
 
 // ── 6. "어떤 책부터 읽을까요?": 물음마다 책 한 권만 나오고 칸 높이가 흔들리지 않는지
 function guideJobs(browser, base) {
-  return ['works.html', 'en/works.html'].map(f => async () => {
+  return PAGES.filter(f => /(^|\/)works\.html$/.test(f)).map(f => async () => {
     for (const width of [1280, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 860 } });
       await page.goto(base + f); await page.waitForTimeout(500);
@@ -208,7 +221,7 @@ function colorJobs(browser, base) {
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)]; return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-  return [async () => {
+  return ONLY === 'langs' ? [] : [async () => {
     const page = await browser.newPage(); await page.goto(base + 'index.html');
     const rooms = await page.evaluate(() => [...document.querySelectorAll('.room')].map(e => {
       const s = getComputedStyle(e), v = k => s.getPropertyValue(k).trim();

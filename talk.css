@@ -12,50 +12,67 @@
 /* 숨어 있을 때도 자판으로 오면 다시 보인다 */
 .tk-open.tk-away:not(:focus-visible){opacity:0;pointer-events:none}
 
-.tk{position:fixed;inset:auto max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) auto;margin:0;padding:0;
-  width:392px;max-width:none;height:min(620px,100vh - 48px);height:min(620px,100dvh - 48px);max-height:none;overflow:hidden;
-  color:var(--ink);background:var(--bg);border:1px solid rgb(31 36 48 / .16);border-radius:3px;box-shadow:0 30px 70px -24px rgb(31 40 56 / .5);
-  font-size:.97rem;line-height:1.85;word-break:keep-all}
+.tk{--edge:#DCE1E9;position:fixed;inset:auto max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) auto;margin:0;padding:0;
+  width:380px;max-width:none;height:min(600px,100vh - 48px);height:min(600px,100dvh - 48px);max-height:none;overflow:hidden;
+  color:var(--ink);background:#F3F5F9;border:1px solid rgb(31 36 48 / .1);border-radius:22px;box-shadow:0 30px 70px -20px rgb(31 40 56 / .5);
+  font-size:.95rem;line-height:1.7;word-break:keep-all}
 .tk[open]{display:flex;flex-direction:column}
-.tk::backdrop{background:rgb(31 36 48 / .1)}
-.tk-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 10px 12px 24px;border-bottom:1px solid #DADDE2}
-.tk-title{display:flex;align-items:baseline;gap:12px;margin:0;font-size:1.16rem;font-weight:500;line-height:1.4;letter-spacing:.04em}
-.tk-shut{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ink);background:none;border:0;cursor:pointer}
-.tk-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 28px}
+.tk::backdrop{background:rgb(31 36 48 / .22)}
+.tk-head{flex:none;display:flex;align-items:center;gap:11px;padding:11px 10px 11px 16px;background:#FFF;border-bottom:1px solid var(--edge)}
+.tk-title{margin:0;flex:1;font-size:1.08rem;font-weight:500;line-height:1.4;letter-spacing:.03em}
+.tk-shut{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--soft);background:none;border:0;border-radius:50%;cursor:pointer}
+/* 말하는 쪽의 얼굴: 작은 하얀 빛 */
+.tk-ava{--shade:122 151 198;flex:none;display:block;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#FFF 18%,rgb(255 255 255 / .7) 30%,rgb(var(--shade) / .62) 56%,rgb(var(--shade) / .3) 100%)}
+.tk-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 14px 20px;display:flex;flex-direction:column;gap:10px}
 .tk-log:focus,.tk-q:focus{outline:none}
-.tk-a p{margin:0 0 .7em}
-.tk-q{width:fit-content;max-width:88%;margin:30px 0 16px auto;padding:7px 15px 8px;background:#EEF1F5;border-radius:2px;font-weight:500;line-height:1.6}
-
-/* 질문: 작품 쪽의 책 고르기 안내와 같은 줄 모양 */
-.tk-ask{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #DADDE2}
-.tk-ask button{display:block;width:100%;min-height:46px;padding:9px 0;font:inherit;line-height:1.5;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px solid #DADDE2;cursor:pointer;transition:padding-left .3s var(--ease)}
-.tk-ask .tk-all{color:var(--soft);font-size:.9rem}
-.tk-ask :focus-visible,.tk-books :focus-visible{outline-offset:-2px}
+.tk-turn{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:9px;row-gap:7px;justify-items:start}
+.tk-turn>*:not(.tk-ava){grid-column:2}
+.tk-turn .tk-ava{grid-row:1}
+.tk-b{margin:0;max-width:94%;padding:10px 15px 11px;background:#FFF;border:1px solid var(--edge);border-radius:5px 18px 18px 18px}
+[dir="rtl"] .tk-b{border-radius:18px 5px 18px 18px}
+.tk-q{align-self:flex-end;max-width:82%;margin:8px 0 6px;padding:9px 15px 10px;background:var(--accent);color:#FFF;border-radius:18px 5px 18px 18px;overflow-wrap:anywhere}
+[dir="rtl"] .tk-q{border-radius:5px 18px 18px 18px}
+.tk-dots{display:inline-flex;gap:5px;align-items:center;min-height:45px;box-sizing:border-box}
+.tk-dots i{width:7px;height:7px;border-radius:50%;background:rgb(122 151 198)}
+.tk-chips{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:41px}
+.tk-chips button{min-height:44px;padding:8px 16px;font:inherit;font-size:.93rem;line-height:1.45;text-align:start;color:var(--ink);background:#FFF;border:1px solid #C6CFDC;border-radius:22px;cursor:pointer;transition:border-color .2s,color .2s}
+.tk-chips .tk-all{color:var(--soft);background:none;border-color:transparent;padding-inline:8px}
 
 /* 답 속의 책 목록 */
-.tk-books{list-style:none;margin:10px 0 0;padding:0}
-.tk-books a{display:grid;grid-template-columns:3.1em 1fr auto;column-gap:10px;align-items:baseline;min-height:44px;padding:8px 0;color:var(--ink);text-decoration:none;line-height:1.55}
+.tk-list{width:100%;box-sizing:border-box;max-width:none;padding:4px 15px}
+.tk-books{list-style:none;margin:0;padding:0}
+.tk-books li+li{border-top:1px solid #E9EDF2}
+.tk-books a{display:grid;grid-template-columns:2.8em 1fr auto;column-gap:8px;align-items:baseline;min-height:44px;box-sizing:border-box;padding:9px 0;color:var(--ink);text-decoration:none;line-height:1.5}
 .tk-books time{font-family:var(--latin);color:var(--soft)}
 .tk-books b{font-weight:500}
 .tk-books span{font-size:.84rem;color:var(--soft)}
 .tk-lang span{grid-column:2 / -1}
-.tk-go{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:none}
-.tk-go::after{content:"→";margin-left:.6em}
+.tk-go{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 17px;color:var(--accent);background:#FFF;border:1px solid var(--accent);border-radius:22px;text-decoration:none;line-height:1.45}
+
+/* 직접 적어 묻기 */
+.tk-form{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;padding:11px 12px max(9px,env(safe-area-inset-bottom));background:#FFF;border-top:1px solid var(--edge)}
+.tk-form input{min-width:0;height:44px;box-sizing:border-box;padding:0 17px;font:inherit;font-size:16px;color:var(--ink);background:#F3F5F9;border:1px solid var(--edge);border-radius:22px}
+.tk-form input::placeholder{color:#667084;opacity:1}
+.tk-form input:focus{outline:none;border-color:var(--accent)}
+.tk-send{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#FFF;background:var(--accent);border:0;border-radius:50%;cursor:pointer}
+.tk-note{grid-column:1 / -1;margin:0;font-size:.76rem;line-height:1.5;text-align:center;color:var(--soft)}
 
 @media (hover:hover){
   .tk-open:hover .tk-light{transform:scale(1.18)}
-  .tk-ask button:hover{padding-left:8px}
-  .tk-books a:hover b,.tk-go:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+  .tk-chips button:hover{border-color:var(--accent);color:var(--accent)}
+  .tk-go:hover{color:#FFF;background:var(--accent)}
+  .tk-books a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 }
-/* 휴대폰: 화면 전체 */
+/* 휴대폰: 아래에서 올라오는 종이. 위로 홈페이지가 조금 보인다 */
 @media (max-width:520px),(max-height:460px){
-  .tk{inset:0;width:100%;height:100%;height:100dvh;border:0;border-radius:0}
-  .tk-log{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+  .tk{inset:auto 0 0;width:100%;height:calc(100% - 40px);height:calc(100dvh - 40px - env(safe-area-inset-top,0px));border:0;border-radius:22px 22px 0 0}
   html:has(.tk[open]){overflow:hidden}
 }
 @media (max-width:520px){.tk-open{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:no-preference){
-  .tk[open],.tk-q,.tk-q + .tk-a{animation:tk-in .35s var(--ease) both}
+  .tk[open],.tk-b,.tk-q,.tk-go,.tk-chips{animation:tk-in .3s var(--ease) both}
+  .tk-dots i{animation:tk-dot 1s infinite}.tk-dots i:nth-child(2){animation-delay:.15s}.tk-dots i:nth-child(3){animation-delay:.3s}
+  @keyframes tk-dot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
   @keyframes tk-in{from{opacity:0;transform:translateY(8px)}}
   /* 여섯 초에 한 번 살짝 반짝인다. 처음 반짝임은 화면이 열리고 조금 뒤 */
   .tk-open:not(.tk-seen) .tk-light::before{animation:tk-glow 6s ease-in-out -3s infinite}
@@ -63,6 +80,6 @@
   @keyframes tk-glow{0%,68%,100%{opacity:.72;transform:scale(.84)}80%{opacity:1;transform:scale(1.12)}}
   @keyframes tk-ray{0%,70%,92%,100%{opacity:.5;transform:scale(.5)}80%{opacity:1;transform:none}}
 }
-@media (prefers-reduced-motion:reduce){.tk-open,.tk-light,.tk-ask button{transition:none}}
+@media (prefers-reduced-motion:reduce){.tk-open,.tk-light,.tk-chips button{transition:none}}
 @media print{.tk-open{display:none}}
 @media (forced-colors:active){.tk-open{border:1px solid ButtonText}}

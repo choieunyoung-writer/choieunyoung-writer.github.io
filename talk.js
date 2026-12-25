@@ -3,6 +3,13 @@
 // AI가 아니다. 아래에 미리 적어 둔 답만 보여 주고, 아무것도 보내거나 저장하지 않는다. 글을 적는 칸도 없다.
 // 답은 홈페이지에 이미 있는 내용만 쓴다. 책·번역·소개·연락 쪽을 고치면 여기 답도 함께 고친다.
 // 영어판은 <html lang="en">을 보고 영어 답을 고른다(이 파일은 make_en.py의 M 표를 거치지 않는다).
+// 오른쪽 위 언어 목록: 바깥을 누르거나 Esc를 누르면 닫힌다(여는 것은 스크립트 없이도 된다)
+(function(d){
+  if(!d)return;
+  document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.firstChild.focus()}});
+})(document.querySelector('.more-langs'));
+
 (function(){
   if(!window.HTMLDialogElement||document.querySelector('.tk-open'))return;
   var en=document.documentElement.lang==='en',src=document.currentScript.src;
@@ -46,7 +53,14 @@
       ask:{q:'강연·인터뷰·저작권 문의',say:['문의를 받을 연락처는 아직 준비 중입니다.','여기는 자동 안내라서 문의를 받거나 전해 드릴 수 없습니다.'],go:['연락 보기','contact.html'],next:['author','books']}
     }
   };
+  // 다른 언어판은 tools/make_langs.py가 만든 talk-text.js의 글을 쓴다
+  var X=window.TALK_TEXT;if(X){T=X.T;BOOKS=X.BOOKS}
   var ALL=Object.keys(T.a);
+  // 직접 적어 묻기(한국어·영어판). 적은 글은 이 화면 안에서 낱말만 맞춰 보고 어디에도 보내지 않는다. 위에서부터 먼저 맞는 답을 보여 준다
+  var W=X?null:en?{hint:'Type a short question',send:'Send',note:'Automated guide. What you type is not sent anywhere.',none:'There is no prepared answer for that yet. Please choose one below.',
+    k:{ask:/talk|interview|permission|contact|e-?mail|rights|event/i,world:/translat|language/i,buy:/buy|shop|order|store|where/i,begin:/first|start|begin|recommend/i,author:/author|who|choi|about|award|born/i,books:/book|novel|stor|essay|list/i}}
+  :{hint:'궁금한 것을 짧게 적어 주세요',send:'보내기',note:'자동 안내입니다. 적은 글은 어디에도 보내지 않습니다.',none:'그 물음의 답은 아직 적어 두지 않았습니다. 아래에서 골라 주세요.',
+    k:{ask:/강연|인터뷰|문의|연락|저작권|행사|북토크|낭독|섭외|메일/,world:/번역|외국|해외|영어|일본|중국|언어/,buy:/사고|사나|사려|살 ?수|구매|구입|서점|교보|예스|알라딘|파나|파는|파시/,begin:/처음|먼저|추천|부터|입문/,author:/작가|최은영|누구|소개|프로필|수상|태어|데뷔/,books:/책|작품|소설|산문|목록|신간/}};
 
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
   function button(cls,text){var b=el('button',cls,text);b.type='button';return b}
@@ -61,8 +75,9 @@
   var box=el('dialog','tk'),head=el('div','tk-head'),title=el('p','tk-title',T.name),shut=button('tk-shut'),log=el('div','tk-log');
   title.id='tk-title';
   shut.setAttribute('aria-label',T.close);shut.innerHTML=icon('M6 6l12 12M18 6L6 18');
-  log.tabIndex=-1;log.setAttribute('role','group');log.setAttribute('aria-label',T.log);
-  head.appendChild(title);head.appendChild(shut);
+  log.tabIndex=-1;log.setAttribute('role','log');log.setAttribute('aria-live','polite');log.setAttribute('aria-label',T.log);
+  function ava(){var a=el('span','tk-ava');a.setAttribute('aria-hidden','true');return a}
+  head.appendChild(ava());head.appendChild(title);head.appendChild(shut);
   box.setAttribute('aria-labelledby','tk-title');
   box.appendChild(head);box.appendChild(log);
 
@@ -83,42 +98,59 @@
     });
     return ul;
   }
-  function ask(keys,more){ // 질문 목록. 하나를 누르면 이 목록은 사라지고 답이 이어진다
-    var ul=el('ul','tk-ask');
-    function row(text,cls,fn){
-      var li=el('li'),b=button(cls,text);
-      b.addEventListener('click',function(){ul.remove();fn()});
-      li.appendChild(b);ul.appendChild(li);
-    }
-    keys.forEach(function(k){row(T.a[k].q,'',function(){answer(k)})});
-    if(more)row(T.all,'tk-all',function(){var u=ask(ALL);u.querySelector('button').focus({preventScroll:true});u.scrollIntoView({block:'nearest'})});
-    log.appendChild(ul);
-    return ul;
+  // 말풍선이 하나씩 온다. 물음은 말풍선 아래 단추로 고르고, 이미 물은 것은 다시 권하지 않는다
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,busy=false,asked={};
+  function wait(ms){return new Promise(function(f){setTimeout(f,still?0:ms)})}
+  function chips(keys,more){
+    var box=el('div','tk-chips');
+    keys.forEach(function(k){var b=button('',T.a[k].q);b.addEventListener('click',function(){answer(k)});box.appendChild(b)});
+    if(more){var m=button('tk-all',T.all);m.addEventListener('click',function(){if(busy)return;box.remove();var c=chips(ALL);c.firstChild.focus({preventScroll:true});down()});box.appendChild(m)}
+    log.appendChild(box);
+    return box;
   }
-  function turn(say){
-    var d=el('div','tk-a');
-    say.forEach(function(s){d.appendChild(el('p','',s))});
-    log.appendChild(d);
-    return d;
+  var anchor=null; // 방금 물은 말풍선. 답이 길어도 이 자리가 위로 사라지지 않게 한다
+  function down(){var end=log.scrollHeight-log.clientHeight;log.scrollTop=anchor?Math.min(end,anchor.offsetTop-14):end}
+  function reply(say,rest){
+    busy=true;
+    var t=el('div','tk-turn');t.appendChild(ava());log.appendChild(t);
+    return say.reduce(function(p,x){return p.then(function(){
+      var d=el('div','tk-b tk-dots');d.innerHTML='<i></i><i></i><i></i>';d.setAttribute('aria-hidden','true');t.appendChild(d);down();
+      return wait(420).then(function(){d.remove();t.appendChild(el('p','tk-b',x));down()});
+    })},Promise.resolve()).then(function(){if(rest)rest(t);busy=false;down()});
   }
-  function answer(k){
-    var o=T.a[k],q=el('p','tk-q',o.q);
-    log.appendChild(q);
-    var d=turn(o.say);
-    if(o.books)d.appendChild(bookList(o));
-    // 지금 보고 있는 쪽으로 가는 링크는 넣지 않는다
-    if(o.go&&(o.go[1].indexOf('#')>0||new URL(o.go[1],location.href).pathname!==location.pathname)){
-      var a=link('tk-go',o.go[1]);a.textContent=o.go[0];d.appendChild(a);
-    }
-    ask(o.next,true);
-    q.tabIndex=-1;q.focus({preventScroll:true}); // 화면 읽기 프로그램과 자판이 새 답에서 이어지게
-    log.scrollTop=q.offsetTop-16;
+  function me(text){
+    log.querySelectorAll('.tk-chips').forEach(function(c){c.remove()});
+    anchor=el('p','tk-q',text);anchor.tabIndex=-1;log.appendChild(anchor);
+  }
+  function answer(k,text){
+    if(busy)return;
+    var o=T.a[k];asked[k]=1;me(text||o.q);
+    if(!text)anchor.focus({preventScroll:true}); // 화면 읽기 프로그램과 자판이 새 답에서 이어지게
+    reply(o.say,function(t){
+      if(o.books){var b=el('div','tk-b tk-list');b.appendChild(bookList(o));t.appendChild(b)}
+      // 지금 보고 있는 쪽으로 가는 링크는 넣지 않는다
+      if(o.go&&(o.go[1].indexOf('#')>0||new URL(o.go[1],location.href).pathname!==location.pathname)){
+        var a=link('tk-go',o.go[1]);a.textContent=o.go[0];t.appendChild(a);
+      }
+      chips(o.next.concat(ALL).filter(function(x,i,l){return !asked[x]&&l.indexOf(x)===i}).slice(0,2),true);
+    });
+  }
+  if(W){
+    var form=el('form','tk-form'),inp=el('input'),send=el('button','tk-send');
+    inp.type='text';inp.maxLength=80;inp.autocomplete='off';inp.placeholder=W.hint;inp.setAttribute('aria-label',W.hint);inp.enterKeyHint='send';
+    send.type='submit';send.setAttribute('aria-label',W.send);send.innerHTML=icon('M5 12h14M13 6l6 6-6 6');
+    form.appendChild(inp);form.appendChild(send);form.appendChild(el('p','tk-note',W.note));box.appendChild(form);
+    form.addEventListener('submit',function(e){
+      e.preventDefault();var v=inp.value.trim();if(!v||busy)return;inp.value='';
+      var k=ALL.filter(function(x){return W.k[x]}).sort(function(a,b){var o=Object.keys(W.k);return o.indexOf(a)-o.indexOf(b)}).filter(function(x){return W.k[x].test(v)})[0];
+      if(k)answer(k,v);else{me(v);reply([W.none],function(){chips(ALL)})}
+    });
   }
 
   open.addEventListener('click',function(){
-    if(!log.firstChild){turn(T.greet);ask(ALL)}
     open.classList.add('tk-seen'); // 한 번 눌러 본 빛은 더 반짝이지 않고 켜져 있는다
     box.showModal();log.focus({preventScroll:true});
+    if(!log.firstChild)reply(T.greet,function(){chips(ALL)});
   });
   shut.addEventListener('click',function(){box.close()});
   box.addEventListener('click',function(e){if(e.target===box)box.close()}); // 바깥을 누르면 닫기
