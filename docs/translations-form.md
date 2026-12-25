@@ -17,7 +17,7 @@
 | 언어/나라 | 번역판 제목 | 출판사 | 연도 | 번역가 | 소개(한두 줄) | 링크 | 표지 |
 |---|---|---|---|---|---|---|---|
 | 영어/미국 | Shoko's Smile | Penguin Books | 2021 | Sung Ryu | ____ | https://www.publishersweekly.com/9780143135265 (출판사 페이지: ____) | ☐됨 ☐안 됨 ☐모름 |
-| 영어/영국 | Shoko's Smile | Hodder & Stoughton | 2021 | Sung Ryu | ____ | https://www.hachette.co.uk/titles/choi-eunyoung/shokos-smile/9781529376067/ | ☐됨 ☐안 됨 ☐모름 |
+| 영어/영국 | Shoko's Smile | John Murray | 2021 | Sung Ryu | ____ | https://www.johnmurraypress.co.uk/titles/choi-eunyoung/shokos-smile/9781529376043/ | ☐됨 ☐안 됨 ☐모름 |
 | 일본어/일본 | ショウコの微笑 | クオン(CUON) | 2018 | ____ (요시카와 나기 감수) | ____ | ____ | ☐됨 ☐안 됨 ☐모름 |
 | 중국어(번체)/대만 | 祥子的微笑 | ____ | 2018 | ____ | ____ | ____ | ☐됨 ☐안 됨 ☐모름 |
 | 스페인어/____ | La Sonrisa de Shoko | ____ | 2018 | ____ | ____ | ____ | ☐됨 ☐안 됨 ☐모름 |
