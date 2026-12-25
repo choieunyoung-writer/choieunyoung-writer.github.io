@@ -372,7 +372,7 @@ html[lang="en"] .kicker-dark,html[lang="en"] .label,html[lang="en"] h2{letter-sp
 .awards li{padding:3px 0;line-height:1.6}
 .awards .y{display:inline-block;min-width:3.2em;color:var(--soft);font-variant-numeric:tabular-nums}
 .awards-note{margin:8px 0 0;font-size:.8rem;color:var(--soft)}
-.ph{color:var(--soft);font-size:.85em}
+.ph{color:var(--soft);font-size:max(.85em,.75rem)}
 .ed-more{cursor:default}
 .ed-more .cover{background:repeating-linear-gradient(135deg,#F6F3F2 0 10px,#FBF9F8 10px 20px)!important;color:var(--soft);justify-content:center;align-items:center;font-size:1.6rem;box-shadow:inset 0 0 0 1px var(--line)}
 /* 소개: 작가 사진 */
@@ -426,6 +426,29 @@ html[lang="en"] .kicker-dark,html[lang="en"] .label,html[lang="en"] h2{letter-sp
 .bo-out,.bo-in{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden}
 .bo-out{box-shadow:inset 7px 0 9px -7px rgba(35,37,47,.4)}
 .bo-in{transform:rotateY(180deg);background:#F6F2EE;box-shadow:inset -6px 0 10px -6px rgba(35,37,47,.2)}
+/* 종이에 찍힌 글. 글자 크기는 펼친 책 너비(--w)에 맞추고, 넘치면 --fit으로 줄인다 */
+.bo-page{position:absolute;inset:0;padding:13% 12% 12% 13%;display:flex;flex-direction:column;overflow:hidden;
+  backface-visibility:hidden;transform:translateZ(.4px);--fit:1;--fs:calc(max(9.8px,var(--w)*.049)*var(--fit));
+  font-size:var(--fs);line-height:1.85;color:#2B303B;word-break:keep-all;overflow-wrap:anywhere}
+.bo-page.bo-back{transform:rotateY(180deg) translateZ(.4px);padding:13% 13% 12% 12%;border-radius:inherit;
+  background:linear-gradient(270deg,#EFEBE6,#FDFCFA 12%,#FFFFFF)}
+.bo-page p{margin:0}
+.bo-page b{font-weight:500}
+.bo-page span{color:#5D6675}
+.bo-title{align-items:center;text-align:center;padding-top:34%}
+.bo-title b{font-size:1.7em;line-height:1.4;letter-spacing:.02em}
+.bo-title span{margin-top:1.6em;font-size:.95em}
+.bo-toc b{margin-bottom:1.1em;font-size:1.05em}
+.bo-toc span{font-size:.92em;line-height:1.95;color:#2B303B}
+.bo-line{justify-content:center;text-align:center}
+.bo-foot{justify-content:flex-end}
+.bo-foot span{font-size:.82em}
+.bo-chapter{align-items:center;text-align:center;padding-top:42%!important}
+.bo-chapter b{font-size:1.25em;line-height:1.5}
+.bo-text{padding-top:22%}
+@media (max-width:700px){.bo-page,.bo-page.bo-back{padding:9% 9% 8%}.bo-page.bo-title{padding-top:34%}.bo-text p{line-height:1.7}.bo-toc span{line-height:1.75}}
+.bo-text p{line-height:1.95}
+.bo-text span{margin-top:1.2em;font-size:.86em}
 .bo-dim,.bo-veil{position:absolute;inset:0;background:#fff;opacity:0}
 /* 상세 페이지에 도착하면 흰 종이빛에서 서서히 */
 @keyframes bo-arrive{from{opacity:0}to{opacity:1}}
@@ -650,7 +673,7 @@ html[lang="en"] :is(.entry h3,.book-title,.ed-panel .ed-title){font-style:italic
   .hall-bench{display:none}
   .tome{--d:14px}
   .tag{padding-top:24px}.tag::before{height:11px}
-  .tag .t{font-size:.7rem;letter-spacing:-.02em}
+  .tag .t{font-size:.75rem;letter-spacing:-.045em}
   .ledge .work:nth-child(3n+1) .tag::before{left:-60px}.ledge .work:nth-child(3n) .tag::before{right:-60px}
   .hall-sun{width:150vw;height:82%;left:-4%}.hall-leaves{width:150vw;height:80%;left:-24%}
   .hall-down{bottom:10px}.hall-down::after{height:18px}
@@ -706,7 +729,7 @@ html[lang="en"] :is(.entry h3,.book-title,.ed-panel .ed-title){font-style:italic
 .room.book-faint-light .room-book::before{background:rgb(6 16 26 / .6)}
 .room-text{max-width:35em}
 .room-year{margin:0;display:flex;align-items:center;gap:16px;font-family:var(--latin);font-weight:400;font-size:clamp(1.3rem,1.1rem + .8vw,1.8rem);line-height:1;letter-spacing:.04em}
-.room-new{font-family:"Noto Serif KR",serif;font-size:.74rem;letter-spacing:.14em;border:1px solid currentColor;border-radius:999px;padding:6px 12px 7px}
+.room-new{font-family:"Noto Serif KR",serif;font-size:.76rem;letter-spacing:.14em;border:1px solid currentColor;border-radius:999px;padding:6px 12px 7px}
 .room h3{margin:clamp(14px,2vw,22px) 0 0;font-weight:400;line-height:1.28;letter-spacing:-.01em;font-size:clamp(2rem,1.3rem + 2.9vw,3.7rem)}
 .room h3 a{color:inherit;text-decoration:none}
 .room-meta{margin:12px 0 0;font-size:.9rem;color:var(--sub);letter-spacing:.04em}
@@ -876,8 +899,15 @@ html[lang="en"] .tag .t{min-height:2.5em;text-wrap:balance}
 
 /* 소개 둘째 문단 · 수상작 · (영어판) 책 속 문장 */
 .ab-body>p+p:not(.source-note){margin-top:1.5em}
+.ab-body>.spec:first-child{margin-top:0}
 .awards .w{color:var(--soft)}
 .from-book blockquote{margin:0;max-width:36em}
 .from-book blockquote+blockquote{margin-top:clamp(40px,4.5vw,64px)}
 .from-book blockquote p{margin:0;font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);line-height:1.6}
 .from-book blockquote footer{margin:14px 0 0;padding:0;border:0;background:none;text-align:left;letter-spacing:0;font-size:.9rem;color:var(--soft)}
+/* 누르는 영역 넓히기(보이는 자리는 그대로): 언어 바꾸기, 아래쪽 메뉴 */
+.lang a{display:inline-block;padding:9px 7px;margin:-9px -7px;min-width:18px;text-align:center}
+.footnav{flex-wrap:wrap}
+.footnav a{display:inline-block;padding:10px 8px;margin:-10px -8px}
+.footnav .catdoor{padding:10px 8px;margin:-10px -8px}
+.soon{margin:0;color:var(--soft);font-size:1.05rem;line-height:1.9}

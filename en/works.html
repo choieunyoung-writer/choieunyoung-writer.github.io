@@ -13,12 +13,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ko" href="https://choieunyoung-writer.github.io/works.html"><link rel="alternate" hreflang="en" href="https://choieunyoung-writer.github.io/en/works.html">
-<link rel="stylesheet" href="../style.css?v=45">
+<link rel="stylesheet" href="../style.css?v=48">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-works">
 <a class="skip-link" href="#content">Skip to content</a>
-<p class="draft">Draft. Content below is placeholder, pending the author’s confirmation.</p>
 <header class="sitehead">
   <a class="brand" href="index.html">Choi Eunyoung</a>
   <nav class="menu" aria-label="Main menu"><a href="works.html" aria-current="page">Books</a><a href="news.html">News</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
@@ -30,7 +29,7 @@
   <section class="flush">
     <div class="wrap"><div class="filters reveal" role="group" aria-label="Category"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="Stories">Stories</button><button type="button" aria-pressed="false" data-f="Novel">Novel</button><button type="button" aria-pressed="false" data-f="Short fiction">Short fiction</button><button type="button" aria-pressed="false" data-f="Essays">Essays</button></div>
       <p class="hint reveal">By year</p></div>
-    <div class="wrap"><ol class="entries">
+    <div class="wrap"><h2 class="visually-hidden">All books</h2><ol class="entries">
       <li class="entry reveal" data-kind="Stories" id="work-1">
         <a class="work book-shoko" href="book-shoko.html" aria-hidden="true" tabindex="-1"><span class="tome"><span class="cover"><span>Shoko’s Smile</span></span></span></a>
         <div class="entry-text">
@@ -68,7 +67,6 @@
           <h3><a href="book-effortless.html">[English title]</a></h3>
           <p class="entry-meta">Short fiction · Maumsanchaek</p>
           <p class="entry-line">[Publisher’s description — English pending]</p>
-          <p class="entry-trans">[Translations — pending confirmation]</p>
         </div>
       </li>
       <li class="entry reveal" data-kind="Stories" id="work-5">
@@ -112,5 +110,5 @@ document.querySelectorAll('.filters button').forEach(function(b){b.addEventListe
   document.querySelectorAll('.entries .entry').forEach(function(w){w.hidden=!(f==='all'||w.dataset.kind===f)});
 })});
 </script>
-<script src="../book-open.js?v=2"></script>
+<script src="../book-open.js?v=3"></script>
 </body></html>

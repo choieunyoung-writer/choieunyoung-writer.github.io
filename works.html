@@ -13,12 +13,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ko" href="https://choieunyoung-writer.github.io/works.html"><link rel="alternate" hreflang="en" href="https://choieunyoung-writer.github.io/en/works.html">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=48">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-works">
 <a class="skip-link" href="#content">본문으로 바로가기</a>
-<p class="draft">시안입니다. 아래 내용은 작가님 확인 전 자리표시이며 실제 정보가 아닙니다.</p>
 <header class="sitehead">
   <a class="brand" href="index.html">최은영</a>
   <nav class="menu" aria-label="주 메뉴"><a href="works.html" aria-current="page">작품</a><a href="news.html">소식</a><a href="about.html">소개</a><a href="contact.html">연락</a></nav>
@@ -30,7 +29,7 @@
   <section class="flush">
     <div class="wrap"><div class="filters reveal" role="group" aria-label="분류"><button type="button" aria-pressed="true" data-f="all">전체</button><button type="button" aria-pressed="false" data-f="소설집">소설집</button><button type="button" aria-pressed="false" data-f="장편">장편</button><button type="button" aria-pressed="false" data-f="짧은 소설">짧은 소설</button><button type="button" aria-pressed="false" data-f="산문">산문</button></div>
       <p class="hint reveal">출간 연도순</p></div>
-    <div class="wrap"><ol class="entries">
+    <div class="wrap"><h2 class="visually-hidden">작품 목록</h2><ol class="entries">
       <li class="entry reveal" data-kind="소설집" id="work-1">
         <a class="work book-shoko" href="book-shoko.html" aria-hidden="true" tabindex="-1"><span class="tome"><span class="cover"><span>쇼코의 미소</span></span></span></a>
         <div class="entry-text">
@@ -68,7 +67,6 @@
           <h3><a href="book-effortless.html">애쓰지 않아도</a></h3>
           <p class="entry-meta">짧은 소설 · 마음산책</p>
           <p class="entry-line">삶의 모난 부분을 보듬는 섬세한 시선과 폭력에 맞서는 단호한 태도</p>
-          <p class="entry-trans">[번역 출간 — 작가님 확인 후]</p>
         </div>
       </li>
       <li class="entry reveal" data-kind="소설집" id="work-5">
@@ -112,5 +110,5 @@ document.querySelectorAll('.filters button').forEach(function(b){b.addEventListe
   document.querySelectorAll('.entries .entry').forEach(function(w){w.hidden=!(f==='all'||w.dataset.kind===f)});
 })});
 </script>
-<script src="book-open.js?v=2"></script>
+<script src="book-open.js?v=3"></script>
 </body></html>
