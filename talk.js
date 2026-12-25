@@ -143,6 +143,7 @@
     var b={top:open.offsetTop,left:open.offsetLeft};b.bottom=b.top+open.offsetHeight;b.right=b.left+open.offsetWidth;
     nav.forEach(function(a){var r=a.getBoundingClientRect();if(hit(r,b))lift=Math.max(lift,b.bottom+8-r.top)});
     open.style.transform=lift?'translateY(-'+Math.round(lift)+'px)':'';
+    b.top-=lift;b.bottom-=lift; // 글이 있는지는 비켜선 자리에서 본다
     open.classList.toggle('tk-away',narrow.matches&&!end&&(way==='down'||!way&&onText(b)));
   }
   addEventListener('scroll',place,{passive:true});addEventListener('resize',place);addEventListener('load',place);
