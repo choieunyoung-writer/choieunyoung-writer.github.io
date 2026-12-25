@@ -7,7 +7,7 @@
 
   function coverFor(a){
     return a.querySelector('.cover')||
-      (a.closest('.entry')&&a.closest('.entry').querySelector('.cover'))||null;
+      ((a.closest('.entry')||a.closest('.room')||document.createElement('i')).querySelector('.cover'))||null;
   }
   function face(src){
     var cs=getComputedStyle(src),d=document.createElement('div');
@@ -32,7 +32,7 @@
     var outside=face(cover);outside.className='bo-out';front.appendChild(outside);
     el('bo-in',front);
     var veil=el('bo-veil',layer);
-    hidden=cover;cover.style.visibility='hidden';
+    hidden=cover.closest('.tome')||cover;hidden.style.visibility='hidden'; // 입체 책이면 책등·속지까지 함께 숨긴다
 
     var ease='cubic-bezier(.645,.045,.355,1)';
     // 1) 책이 화면 가운데로 떠오름. 책등이 화면 가운데에 오게 해서 열린 두 쪽이 균형 있게

@@ -11,9 +11,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ko" href="https://choieunyoung-writer.github.io/index.html"><link rel="alternate" hreflang="en" href="https://choieunyoung-writer.github.io/en/index.html">
-<link rel="stylesheet" href="../style.css?v=43">
+<link rel="stylesheet" href="../style.css?v=44">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-index">
@@ -24,26 +24,42 @@
   <nav class="menu" aria-label="Main menu"><a href="works.html">Books</a><a href="news.html">News</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   <div class="lang" aria-label="Language"><a href="../index.html" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true">·</span><a href="index.html" aria-current="true" lang="en">EN</a></div>
 </header>
-<header class="hero" aria-hidden="true"></header>
 <main id="content" class="home">
-  <section class="wrap home-about">
-  <article class="spread">
-    <div class="spread-media">
-    <figure class="spread-photo">
-      <img src="../images/author-munjang.jpg" alt="Novelist Choi Eunyoung" width="667" height="1000">
-      <figcaption class="spread-name"><span class="spread-kicker" lang="en">CHOI EUNYOUNG</span><h1 class="spread-title">Choi Eunyoung</h1></figcaption>
+<!-- 히어로 = 전시실(고운대표 2026-12-25 "히어로 페이지가 없음", 서점·전시장처럼 책이 놓인 공간).
+     그림 파일 없이 CSS·SVG로만 그린 방. 책 순서는 By year(고운대표 2026-10-16) -->
+<section class="hall" aria-labelledby="hall-name">
+  <div class="hall-room" aria-hidden="true">
+    <div class="hall-sun"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="hall-leaves" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><path d="M40 30C130 40 180 100 190 190 100 180 50 120 40 30Z"/><path d="M210 10c70 40 90 110 60 190-70-40-90-110-60-190Z"/><path d="M150 210c90-10 150 30 190 110-90 10-150-30-190-110Z"/><path d="M330 60c80 10 130 60 140 150-90-10-130-60-140-150Z"/><path d="M60 250c70 30 100 90 90 180-70-30-100-100-90-180Z"/><path d="M360 260c80-20 150 10 200 80-80 20-150-10-200-80Z"/><path d="M250 340c30 70 10 140-50 200-30-70-10-140 50-200Z"/><path d="M430 380c70 20 110 80 110 160-80-20-120-80-110-160Z"/></g><path d="M0 0C160 90 330 250 600 470" fill="none" stroke="currentColor" stroke-width="9"/></svg>
+    <div class="hall-floor"></div>
+    <div class="hall-bench"><i></i><b></b></div>
+  </div>
+  <div class="hall-title">
+    <h1 id="hall-name">Choi Eunyoung</h1>
+    <p class="hall-sub"><span lang="ko">최은영</span><span>Novelist</span></p>
+  </div>
+  <ol class="ledge" aria-label="Books by year">
+      <li class="work book-shoko" style="--n:0"><a href="book-shoko.html"><span class="tome"><span class="cover"><span>Shoko’s Smile</span></span></span><span class="tag"><time>2016</time><span class="t">Shoko’s Smile</span></span></a></li>
+      <li class="work book-harmless" style="--n:1"><a href="book-harmless.html"><span class="tome"><span class="cover"><span>Someone Who Can’t Hurt Me</span></span></span><span class="tag"><time>2018</time><span class="t">Someone Who Can’t Hurt Me</span></span></a></li>
+      <li class="work book-bright-night" style="--n:2"><a href="book-bright-night.html"><span class="tome"><span class="cover"><span>Bright Night</span></span></span><span class="tag"><time>2021</time><span class="t">Bright Night</span></span></a></li>
+      <li class="work book-effortless" style="--n:3"><a href="book-effortless.html"><span class="tome"><span class="cover"><span>[English title]</span></span></span><span class="tag"><time>2022</time><span class="t">[English title]</span></span></a></li>
+      <li class="work book-faint-light" style="--n:4"><a href="book-faint-light.html"><span class="tome"><span class="cover"><span>Even the Faintest Light</span></span></span><span class="tag"><time>2023</time><span class="t">Even the Faintest Light</span></span></a></li>
+      <li class="work book-blank-page" style="--n:5"><a href="book-blank-page.html"><span class="tome"><span class="cover"><span>Before a Blank Page</span></span></span><span class="tag"><time>2026</time><span class="t">Before a Blank Page</span></span></a></li>
+  </ol>
+  <a class="hall-down" href="#author"><span>Enter</span></a>
+</section>
+  <section class="author" id="author" aria-labelledby="author-h">
+    <figure class="author-photo reveal">
+      <img src="../images/author-munjang.jpg" alt="Novelist Choi Eunyoung standing by a window, looking into the distance" width="667" height="1000">
+      <figcaption>Photo: Munhak Gwangjang [photographer credit pending]</figcaption>
     </figure>
-    <p class="spread-credit">Photo: Munhak Gwangjang [photographer credit pending]</p>
-    </div>
-    <div class="spread-text">
-      <!-- 사실 문단: 네이버 인물정보(본인참여)·출간 정보, 고운대표 전달 2026-10-16. 해석·평가 문단은 작가님 확인 전 자리표시 -->
-      <p class="spread-lead reveal">Choi Eunyoung is a novelist born in 1984 in Gwangmyeong, Gyeonggi Province. and made her debut in 2013 when her novella “Shoko’s Smile” won the Writer’s World (Jakga Segye) New Writer’s Award.</p>
-      <p class="reveal">[About her work — from text the author provides or confirms]</p>
-      <p class="reveal">Her books include the story collections Shoko’s Smile (2016), A Person Harmless to Me (2018) and Even with the Faintest Light (2023), the novel Bright Night (2021), the short fiction Effortless (2022), and the essay collection Before the Blank Page (2026). [English titles pending confirmation]</p>
-      <p class="reveal">Her work has been published in English, Japanese, Chinese, Spanish and other languages. <span class="ph">(pending confirmation)</span></p>
-      <p class="reveal">[Anything else the author would like to add — pending confirmation]</p>
+    <div class="author-text">
+      <h2 id="author-h" class="side-label">About</h2>
+      <!-- 사실 문단: 네이버 인물정보(본인참여)·출간 정보, 고운대표 전달 2026-10-16. 둘째 문단: Munhakdongne 작가 포트폴리오를 옮긴 초안 -->
+      <p class="author-lead reveal">Choi Eunyoung was born in 1984 in Gwangmyeong, South Korea. She made her literary debut in 2013 when her novella “Shoko’s Smile” received the New Writers’ Award from Writer’s World.</p>
+      <p class="reveal">She is known for her crisp, unembellished prose and for painting intimate portraits of women’s lives in a contemporary political setting. Throughout her career, she has written stories that bring marginalized lives into focus. Her works have been translated into seventeen languages. <span class="ph">(pending confirmation)</span></p>
+      <p class="reveal">Her books include the story collections Shoko’s Smile (2016), Someone Who Can’t Hurt Me (2018) and Even the Faintest Light (2023), the novel Bright Night (2021), the short fiction collection [English title pending] (2022), and the essay collection Before a Blank Page (2026).</p>
       <details class="quiet reveal"><summary>Awards</summary>
-        <!-- 출처: 네이버 인물정보 Awards(본인참여) + 『[English title]』 책날개(Munhakdongne 2021) Awards 목록, 고운대표 전달 2026-10-16. 회차·Year는 docs/representative-works.md 3번 출처 -->
         <ul class="awards">
           <li><span class="y">2021</span>29th Daesan Literary Award (Fiction)</li>
           <li><span class="y">2020</span>11th Young Writers’ Award</li>
@@ -56,38 +72,97 @@
           <li><span class="y">2013</span>Writer’s World New Writer’s Award</li>
         </ul>
         <p class="awards-note">[Full list of awards — pending confirmation]</p>
-    </details>
+      </details>
     </div>
-  </article>
   </section>
-  <section class="wrap center home-newbook">
-    <!-- New book: 고운대표 전달 2026-10-16(서점 카탈로그: Choi Eunyoung Essays, Munhakdongne, 2026.04.30) -->
-    <a class="newbook" href="book-blank-page.html">
-      <span class="work book-blank-page"><span class="cover"><span>[English title]</span></span></span>
-      <span class="newbook-kicker">New book</span>
-      <span class="newbook-title">[English title]</span>
-      <span class="newbook-meta">2026 · Essays · Munhakdongne</span>
-    </a>
+
+  <!-- 출처: Munhakdongne 「Author Portfolio」(Choi Eunyoung, 2026-12 교정본, 고운대표 전달). 영어 원문을 옮긴 초안 — 작가님·Publisher 확인 전 -->
+  <section class="rooms" aria-labelledby="rooms-h">
+    <h2 id="rooms-h" class="visually-hidden">Books</h2>
+    <nav class="rail" aria-label="Jump to year"><a href="#y2026">2026</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2021">2021</a><a href="#y2018">2018</a><a href="#y2016">2016</a></nav>
+    <article class="room book-blank-page" id="y2026" aria-labelledby="r2026">
+      <a class="room-book work book-blank-page" href="book-blank-page.html" tabindex="-1" aria-hidden="true"><span class="tome"><span class="cover"><span>Before a Blank Page</span></span></span></a>
+      <div class="room-text">
+        <p class="room-year"><time>2026</time><span class="room-new">New book</span></p>
+        <h3 id="r2026"><a href="book-blank-page.html">Before a Blank Page</a></h3>
+        <p class="room-meta">First essay collection · Munhakdongne</p>
+        <p class="room-quote"><span>An intimate and bold collection of essays that turns inward.</span></p>
+        <p class="room-desc">Very personal experiences, fears, and vulnerabilities behind her characteristic empathy.</p>
+        <ul class="pills" aria-label="Keywords"><li>Personal vulnerability</li><li>Self-acceptance</li><li>Writing</li><li>Empathy and shared responsibility</li></ul>
+        <a class="room-more" href="book-blank-page.html">Open this book</a>
+      </div>
+    </article>
+    <article class="room book-faint-light" id="y2023" aria-labelledby="r2023">
+      <a class="room-book work book-faint-light" href="book-faint-light.html" tabindex="-1" aria-hidden="true"><span class="tome"><span class="cover"><span>Even the Faintest Light</span></span></span></a>
+      <div class="room-text">
+        <p class="room-year"><time>2023</time></p>
+        <h3 id="r2023"><a href="book-faint-light.html">Even the Faintest Light</a></h3>
+        <p class="room-meta">Third story collection · Munhakdongne</p>
+        <blockquote class="room-quote"><p>Maybe I wanted someone like me to walk a little ahead, holding up a lantern, and give me the simple assurance that the next step I took wouldn’t be into the void.</p><footer>— “Even the Faintest Light,” p. 44</footer></blockquote>
+        <p class="room-desc">Seven stories about women suggesting ideas about relationships, societal issues, and writing. Through encounters between lecturer and student, colleagues, friends, siblings, and family members, people leave lasting marks on one another—and even the faintest gestures of recognition, understanding, and courage can illuminate a way forward.</p>
+        <ul class="pills" aria-label="Keywords"><li>Memory</li><li>Trauma</li><li>Female solidarity</li></ul>
+        <a class="room-more" href="book-faint-light.html">Open this book</a>
+      </div>
+    </article>
+    <article class="room book-effortless" id="y2022" aria-labelledby="r2022">
+      <a class="room-book work book-effortless" href="book-effortless.html" tabindex="-1" aria-hidden="true"><span class="tome"><span class="cover"><span>[English title]</span></span></span></a>
+      <div class="room-text">
+        <p class="room-year"><time>2022</time></p>
+        <h3 id="r2022"><a href="book-effortless.html">[English title]</a></h3>
+        <p class="room-meta">Short fiction · Maumsanchaek</p>
+        <p class="room-desc">[Publisher’s description — English pending]</p>
+        <a class="room-more" href="book-effortless.html">Open this book</a>
+      </div>
+    </article>
+    <article class="room book-bright-night" id="y2021" aria-labelledby="r2021">
+      <a class="room-book work book-bright-night" href="book-bright-night.html" tabindex="-1" aria-hidden="true"><span class="tome"><span class="cover"><span>Bright Night</span></span></span></a>
+      <div class="room-text">
+        <p class="room-year"><time>2021</time></p>
+        <h3 id="r2021"><a href="book-bright-night.html">Bright Night</a></h3>
+        <p class="room-meta">First novel · Munhakdongne</p>
+        <blockquote class="room-quote long"><p>If my heart were a detachable organ, I would have liked to reach in and pull it out once in a while to bathe it in warm water. I wanted to wash it clean, dry it with a towel, and leave it to dry in a warm, breezy spot.</p><footer>— p. 14</footer></blockquote>
+        <p class="room-desc">A quiet yet deeply tender sense of solidarity through the intertwined lives of four generations of women: great-grandmother, grandmother, mother, and daughter. At its center are the friendships that sustain them when men in their lives disappear, families fracture, and war forces them from their homes.</p>
+        <ul class="pills" aria-label="Keywords"><li>Four-generation family saga</li><li>Female bonds</li><li>Modern Korean history</li></ul>
+        <a class="room-more" href="book-bright-night.html">Open this book</a>
+      </div>
+    </article>
+    <article class="room book-harmless" id="y2018" aria-labelledby="r2018">
+      <a class="room-book work book-harmless" href="book-harmless.html" tabindex="-1" aria-hidden="true"><span class="tome"><span class="cover"><span>Someone Who Can’t Hurt Me</span></span></span></a>
+      <div class="room-text">
+        <p class="room-year"><time>2018</time></p>
+        <h3 id="r2018"><a href="book-harmless.html">Someone Who Can’t Hurt Me</a></h3>
+        <p class="room-meta">Second story collection · Munhakdongne</p>
+        <p class="room-desc">[Publisher’s description — English pending]</p>
+        <a class="room-more" href="book-harmless.html">Open this book</a>
+      </div>
+    </article>
+    <article class="room book-shoko" id="y2016" aria-labelledby="r2016">
+      <a class="room-book work book-shoko" href="book-shoko.html" tabindex="-1" aria-hidden="true"><span class="tome"><span class="cover"><span>Shoko’s Smile</span></span></span></a>
+      <div class="room-text">
+        <p class="room-year"><time>2016</time></p>
+        <h3 id="r2016"><a href="book-shoko.html">Shoko’s Smile</a></h3>
+        <p class="room-meta">First story collection · Munhakdongne</p>
+        <blockquote class="room-quote long"><p>As time passed and each relationship came to an end, I found myself wondering who left and who was left behind. Sometimes I was the one who walked away; other times, I was the one left behind. But when a relationship I truly cherished fell apart, I could no longer tell. Sometimes both had walked away; sometimes both had been left behind. And often, the line between was impossible to discern.</p><footer>— “Xin Chào, Xin Chào,” pp. 89–90</footer></blockquote>
+        <p class="room-desc">Friendships that outlast separation, affections that go unspoken, and memories that change as we grow older. Seven stories of women trying to understand one another across differences of age, nationality, class, and historical context.</p>
+        <ul class="pills" aria-label="Keywords"><li>Female friendship</li><li>Memory</li><li>Estrangement</li><li>Historical wounds</li><li>Loss and regret</li></ul>
+        <a class="room-more" href="book-shoko.html">Open this book</a>
+      </div>
+    </article>
   </section>
-  <section class="wrap center">
-    <p class="kicker-dark reveal">Novelist</p>
-    <p class="hero-line reveal">[A line chosen by the author]</p>
-    <p class="intro reveal">[One or two lines about the author — from the author’s own text]</p>
-  </section>
-  <section class="home-shelf">
-    <div class="wrap center"><p class="label reveal">By year</p></div>
-    <ol class="shelf" aria-label="Books by year">
-      <li class="work book-shoko"><a href="book-shoko.html"><time class="year">2016</time><span class="cover"><span>Shoko’s Smile</span></span><span class="t">Shoko’s Smile</span></a></li>
-      <li class="work book-harmless"><a href="book-harmless.html"><time class="year">2018</time><span class="cover"><span>[English title]</span></span><span class="t">[English title]</span></a></li>
-      <li class="work book-bright-night"><a href="book-bright-night.html"><time class="year">2021</time><span class="cover"><span>[English title]</span></span><span class="t">[English title]</span></a></li>
-      <li class="work book-effortless"><a href="book-effortless.html"><time class="year">2022</time><span class="cover"><span>[English title]</span></span><span class="t">[English title]</span></a></li>
-      <li class="work book-faint-light"><a href="book-faint-light.html"><time class="year">2023</time><span class="cover"><span>[English title]</span></span><span class="t">[English title]</span></a></li>
-      <li class="work book-blank-page"><a href="book-blank-page.html"><time class="year">2026</time><span class="cover"><span>[English title]</span></span><span class="t">[English title]</span></a></li>
+
+  <section class="themes" aria-labelledby="themes-h">
+    <h2 id="themes-h" class="side-label">Themes &amp; Style</h2>
+    <ol class="theme-list">
+      <li class="reveal"><h3>Growing and Shattering Relationships</h3><p>Rather than idealizing human relationships, Choi carefully examines their contradictory emotions. The most meaningful are those in which people take the courage to remember, understand, and reach for one another.</p></li>
+      <li class="reveal"><h3>Female Solidarity and the Recovery of Marginalized Voices</h3><p>Women and socially marginalized individuals are consistently placed at the center of her narratives. She gives them delicate emotional lives, individual desires, and sometimes contradictory responses.</p></li>
+      <li class="reveal"><h3>Memory, Grief, and the Inheritance of Trauma</h3><p>Her characters revisit memories connected to traumatic historical subjects that are difficult to articulate. Yet they show empathy for the pain behind seemingly incomprehensible behavior, and discover new ways of relating to the present.</p></li>
+      <li class="reveal"><h3>Understated Prose and the Power of Simplicity</h3><p>Choi avoids overly dramatized narratives even when she turns to deeply painful subjects. She uses everyday language to portray the subtle feelings that surface in ordinary life.</p></li>
     </ol>
-    <div class="wrap center"><a class="more reveal" href="works.html">All books →</a></div>
+    <p class="source-note">Text from the author portfolio by Munhakdongne. (pending the author’s confirmation)</p>
+    <p class="themes-more"><a class="more" href="about.html">More about the author →</a><a class="more" href="works.html">All books →</a></p>
   </section>
 </main>
-<footer><nav class="footnav"><a href="works.html">Books</a><a href="news.html">News</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="studio/" class="catdoor" aria-label="응접실"><img src="studio/assets/cat.png" alt="" width="16" height="14"></a></nav>© Choi Eunyoung</footer>
+<footer><nav class="footnav"><a href="works.html">Books</a><a href="news.html">News</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="../studio/" class="catdoor" aria-label="응접실"><img src="../studio/assets/cat.png" alt="" width="16" height="14"></a></nav>© Choi Eunyoung</footer>
 <script>
 // 스크롤하면 은은하게 나타나기. 움직임을 꺼 둔 사용자에겐 CSS에서 바로 보이게 처리.
 (function(){
@@ -97,5 +172,6 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script src="../book-open.js?v=1"></script>
+<script src="../home.js?v=1"></script>
+<script src="../book-open.js?v=2"></script>
 </body></html>
