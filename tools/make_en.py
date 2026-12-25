@@ -6,6 +6,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 PAGES = sorted(p for p in glob.glob('*.html'))
 M = [
+ # 책 고르기 안내(works.html 맨 위). 영어 제목이 없는 책은 한국어 제목 그대로 둔다
+ ('>어떤 책부터 읽을까요?<', '>Where would you like to begin?<'),
+ ('>처음 읽는다면<', '>If you are new to her books<'), ('>긴 이야기를 읽고 싶다면<', '>If you want a long story<'),
+ ('>짧게 읽고 싶다면<', '>If you want something short<'), ('>지난날을 돌아보고 싶다면<', '>If you are looking back<'),
+ ('>누군가를 만나 달라진 적이 있다면<', '>If meeting someone once changed you<'), ('>작가의 이야기가 궁금하다면<', '>If you are curious about the writer<'),
+ ('첫 소설집. 최은영은 표제작 「쇼코의 미소」로 작품 활동을 시작했습니다.', 'Her first story collection. Choi made her debut with the title story.'),
+ ('장편소설. 증조할머니에서 지연까지, 여성 4대의 이야기가 이어집니다.', 'A novel following four generations of women, from great-grandmother to Ji-yeon.'),
+ ('짧은 소설 모음. 김세희의 그림이 함께 실려 있습니다.', 'A collection of short fiction, with illustrations.'),
+ ('미숙했던 지난날의 작은 모서리를 쓰다듬는 소설집입니다.', 'Stories that run a gentle hand over the small rough edges of our younger days.'),
+ ('다시 대학생이 된 희원과 젊은 강사처럼, 서로를 바꾸어 놓는 만남을 그린 소설집입니다.', 'Stories of encounters that change both people, like Hee-won, back at university, and her young lecturer.'),
+ ('첫 산문집. 지금까지 말하지 않고 남겨 두었던 이야기들입니다.', 'Her first essay collection, filled with stories she had previously left unsaid.'),
+ ('>책 보기 →<', '>See the book →<'), ('<b>애쓰지 않아도</b>', '<b lang="ko">@@EFF@@</b>'),
  # 포트폴리오 「Why it matters」
  ('인물들은 복잡하고 때로 모순되며, 자기 마음을 다 말하지 못한다. 상실을 겪고, 뜻밖에 멀어지고, 하지 못한 말을 남긴다. 그러면서도 이 책은 공감으로 이어질 수 있는 자리를 남겨 둔다. 외로움을 누군가 알아볼 때의 안도, 이해받았다고 느끼게 하는 뜻밖의 다정함, 그러지 않으면 잃어버렸을 것을 붙잡아 두는 글쓰기.', 'Her characters are complicated, often contradictory, and do not fully articulate their feelings. They experience loss and unexpected distance from others. Things are left unsaid. The book also makes room for possible connection through empathy. It offers the relief of having one’s loneliness recognized, the unexpected kindness that makes someone feel understood, and the act of writing as a way to hold on to what might otherwise be lost.'),
  ('전쟁으로 헤어진 영옥과 희자는 서로 다른 길을 걷고, 편지에 마음을 숨기는 사이 조금씩 멀어진다. 첫아이를 잃은 어머니 미선의 풀리지 않은 슬픔은 지연과의 거리가 되었다. 정치의 격변과 피란, 앞 세대의 선택이 뒤에 오는 사람들의 삶을 어떻게 빚는지, 그 속에서 여성들의 유대가 어떻게 쉴 곳과 힘이 되는지를 따라간다.', 'Separated by the Korean War, Young-ok and Hee-ja go different paths, and their relationship fades as they keep hiding their emotions in their letters. Misun’s unresolved grief after the death of her first child made her relationship with Ji-yeon distant. The novel traces how political upheaval, displacement, and the consequences of earlier generations’ choices shape the lives of their descendants, and how sisterly bonds offer refuge and strength.'),
@@ -306,7 +318,7 @@ for f in PAGES:
     en = en.replace('<span lang="en">Choi Eunyoung</span>', '<span lang="ko">@@NAME@@</span>')
     for k, v in M:
         en = en.replace(k, v)
-    en = en.replace('>@@KO@@<', '>한국어<').replace('@@NAME@@', '최은영')
+    en = en.replace('>@@KO@@<', '>한국어<').replace('@@NAME@@', '최은영').replace('@@EFF@@', '애쓰지 않아도')
     # 공식 영문이 없는 발췌·수록작은 빈 자리표시를 늘어놓지 않고 뺀다(영문을 받으면 M 표에 더하면 다시 나온다)
     en = re.sub(r'\s*<blockquote class="(?:room-quote|book-excerpt)[^"]*"><p>\[(?:(?!</blockquote>).)*</blockquote>', '', en, flags=re.S)
     if f in EXCERPTS:
@@ -320,6 +332,6 @@ left = {}
 for f in PAGES:
     s = open('en/' + f).read()
     s = re.sub(r'<script.*?</script>', '', s, flags=re.S); s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
-    l = set(re.findall(r'[가-힣][가-힣 ·]*', s)) - {'한국어', '최은영'}
+    l = set(re.findall(r'[가-힣][가-힣 ·]*', s)) - {'한국어', '최은영', '애쓰지 않아도'}
     if l: left[f] = l
 print('pages:', PAGES); print('leftover Korean in en/:', left or 'none')
