@@ -4,6 +4,9 @@
 import re, glob, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+SITE = 'https://www.choieunyoung.net/'
+def url(f, en=False):
+    return SITE + ('en/' if en else '') + ('' if f == 'index.html' else f)
 PAGES = sorted(p for p in glob.glob('*.html'))
 M = [
  # 책 고르기 안내(works.html 맨 위). 영어 제목이 없는 책은 한국어 제목 그대로 둔다
@@ -307,12 +310,18 @@ for f in PAGES:
     ko = re.sub(r'<div class="lang".*?</div>', toggle(f, False), ko, flags=re.S)
     if '<div class="lang"' not in ko:
         ko = ko.replace('</nav>\n</header>', '</nav>\n  ' + toggle(f, False) + '\n</header>', 1)
-    ko = re.sub(r'<link rel="alternate" hreflang="ko"[^\n]*\n', '', ko)
-    ko = ko.replace('<link rel="stylesheet"', f'<link rel="alternate" hreflang="ko" href="https://choieunyoung-writer.github.io/{f}"><link rel="alternate" hreflang="en" href="https://choieunyoung-writer.github.io/en/{f}">\n<link rel="stylesheet"', 1)
+    # 검색·공유용 주소: 대표 주소(canonical), 한국어·영어 짝, 공유 그림은 모두 실제 주소로 적는다
+    ko = re.sub(r'<link rel="(?:alternate" hreflang="ko"|canonical")[^\n]*\n', '', ko)
+    ko = re.sub(r'<meta property="og:url"[^\n]*\n', '', ko)
+    ko = re.sub(r'(<meta property="og:image" content=")(?!https?:)', r'\1' + SITE, ko)
+    ko = ko.replace('<meta property="og:image"', f'<meta property="og:url" content="{url(f)}">\n<meta property="og:image"', 1)
+    alt = f'<link rel="alternate" hreflang="ko" href="{url(f)}"><link rel="alternate" hreflang="en" href="{url(f, True)}">\n'
+    ko = ko.replace('<link rel="stylesheet"', alt + f'<link rel="canonical" href="{url(f)}">\n<link rel="stylesheet"', 1)
     open(f, 'w').write(ko)
     en = ko.replace('<html lang="ko">', '<html lang="en">')
     en = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', en)
     en = en.replace(toggle(f, False), toggle(f, True))
+    en = en.replace(f'<link rel="canonical" href="{url(f)}">', f'<link rel="canonical" href="{url(f, True)}">').replace(f'og:url" content="{url(f)}"', f'og:url" content="{url(f, True)}"')
     en = en.replace('>한국어<', '>@@KO@@<')
     # 히어로 아래 줄: 영어판에서는 한글 이름을 함께 보여 준다
     en = en.replace('<span lang="en">Choi Eunyoung</span>', '<span lang="ko">@@NAME@@</span>')
@@ -328,6 +337,13 @@ for f in PAGES:
     en = re.sub(r'<ol class="story-list plain">.*?</ol>', '<p>[Contents — English titles pending]</p>', en, flags=re.S)
     en = re.sub(r'\s*<li><h3>(?:[^<]*[가-힣\[][^<]*|Author’s afterword)</h3>.*?</li>', '', en)
     open('en/' + f, 'w').write(en)
+# 사이트맵: 견본 쪽(book.html)만 빼고 두 언어 모두
+with open('sitemap.xml', 'w') as s:
+    s.write('<?xml version="1.0" encoding="UTF-8"?>\n<!-- tools/make_en.py가 만든다. 정식 공개 후 각 페이지 noindex를 지운 뒤에 검색엔진에 제출한다. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
+    for f in sorted(set(PAGES) - {'book.html'}, key=lambda p: (p != 'index.html', p)):
+        for e in (False, True):
+            s.write(f'  <url>\n    <loc>{url(f, e)}</loc>\n    <xhtml:link rel="alternate" hreflang="ko" href="{url(f)}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="{url(f, True)}"/>\n  </url>\n')
+    s.write('</urlset>\n')
 left = {}
 for f in PAGES:
     s = open('en/' + f).read()
