@@ -213,7 +213,7 @@ M = [
  ('제5회 젊은작가상', '5th Young Writers’ Award'),
  ('작가세계 신인상', 'Writer’s World New Writer’s Award'),
  ('1984년, 경기도 광명', '1984, Gwangmyeong, Gyeonggi Province, South Korea'),
- ('[강연·낭독·행사 일정 — 공유 캘린더 연결 후 자동 표시]', '[Talks, readings and events — shown automatically once the shared calendar is connected]'),
+ ('<p class="soon">준비 중입니다</p>', '<p class="soon">Coming soon</p>'),
  ('일정', 'Events'),
  ('판본 페이지 보기 ↗', 'View this edition ↗'),
  ('[더 있는 판본]', '[More editions]'),

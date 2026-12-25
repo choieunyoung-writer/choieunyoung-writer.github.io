@@ -426,6 +426,29 @@ html[lang="en"] .kicker-dark,html[lang="en"] .label,html[lang="en"] h2{letter-sp
 .bo-out,.bo-in{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden}
 .bo-out{box-shadow:inset 7px 0 9px -7px rgba(35,37,47,.4)}
 .bo-in{transform:rotateY(180deg);background:#F6F2EE;box-shadow:inset -6px 0 10px -6px rgba(35,37,47,.2)}
+/* 종이에 찍힌 글. 글자 크기는 펼친 책 너비(--w)에 맞추고, 넘치면 --fit으로 줄인다 */
+.bo-page{position:absolute;inset:0;padding:13% 12% 12% 13%;display:flex;flex-direction:column;overflow:hidden;
+  backface-visibility:hidden;transform:translateZ(.4px);--fit:1;--fs:calc(max(9.8px,var(--w)*.049)*var(--fit));
+  font-size:var(--fs);line-height:1.85;color:#2B303B;word-break:keep-all;overflow-wrap:anywhere}
+.bo-page.bo-back{transform:rotateY(180deg) translateZ(.4px);padding:13% 13% 12% 12%;border-radius:inherit;
+  background:linear-gradient(270deg,#EFEBE6,#FDFCFA 12%,#FFFFFF)}
+.bo-page p{margin:0}
+.bo-page b{font-weight:500}
+.bo-page span{color:#5D6675}
+.bo-title{align-items:center;text-align:center;padding-top:34%}
+.bo-title b{font-size:1.7em;line-height:1.4;letter-spacing:.02em}
+.bo-title span{margin-top:1.6em;font-size:.95em}
+.bo-toc b{margin-bottom:1.1em;font-size:1.05em}
+.bo-toc span{font-size:.92em;line-height:1.95;color:#2B303B}
+.bo-line{justify-content:center;text-align:center}
+.bo-foot{justify-content:flex-end}
+.bo-foot span{font-size:.82em}
+.bo-chapter{align-items:center;text-align:center;padding-top:42%!important}
+.bo-chapter b{font-size:1.25em;line-height:1.5}
+.bo-text{padding-top:22%}
+@media (max-width:700px){.bo-page,.bo-page.bo-back{padding:9% 9% 8%}.bo-page.bo-title{padding-top:34%}.bo-text p{line-height:1.7}.bo-toc span{line-height:1.75}}
+.bo-text p{line-height:1.95}
+.bo-text span{margin-top:1.2em;font-size:.86em}
 .bo-dim,.bo-veil{position:absolute;inset:0;background:#fff;opacity:0}
 /* 상세 페이지에 도착하면 흰 종이빛에서 서서히 */
 @keyframes bo-arrive{from{opacity:0}to{opacity:1}}
@@ -887,3 +910,4 @@ html[lang="en"] .tag .t{min-height:2.5em;text-wrap:balance}
 .footnav{flex-wrap:wrap}
 .footnav a{display:inline-block;padding:10px 8px;margin:-10px -8px}
 .footnav .catdoor{padding:10px 8px;margin:-10px -8px}
+.soon{margin:0;color:var(--soft);font-size:1.05rem;line-height:1.9}
