@@ -329,7 +329,7 @@ for f in PAGES:
     ko = ko.replace('<link rel="stylesheet"', alt + f'<link rel="canonical" href="{url(f)}">\n<link rel="stylesheet"', 1)
     open(f, 'w').write(ko)
     en = ko.replace('<html lang="ko">', '<html lang="en">')
-    en = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', en)
+    en = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|talk\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', en)
     en = en.replace(toggle(f, False), toggle(f, True))
     en = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', en, flags=re.S)  # 홈페이지 이름 정보는 대표 주소인 한국어 첫 화면에만
     en = en.replace(f'<link rel="canonical" href="{url(f)}">', f'<link rel="canonical" href="{url(f, True)}">').replace(f'og:url" content="{url(f)}"', f'og:url" content="{url(f, True)}"')
