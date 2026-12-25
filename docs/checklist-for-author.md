@@ -17,7 +17,7 @@
 | 1 | 쇼코의 미소 | 소설집 (첫 소설집) | 문학동네 | 2016-07-07 | [알라딘](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=86799537) | ISBN 9788954641630, 296쪽 | ☐맞음 ☐틀림 ☐수정:____ |
 | 2 | 내게 무해한 사람 | 소설집 (두 번째 소설집) | 문학동네 | 2018-06-30 | [알라딘](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=151335169) | ISBN 9788954651820, 328쪽. 중단편 7편 수록 | ☐맞음 ☐틀림 ☐수정:____ |
 | 3 | 밝은 밤 | 장편소설 (첫 장편) | 문학동네 | 2021-07-27 | [알라딘](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=275419192) | ISBN 9788954681179, 344쪽. 계간 『문학동네』 2020년 봄~겨울 연재 후 출간([뉴스토마토](https://newstomato.com/ReadNews.aspx?no=1060515)) | ☐맞음 ☐틀림 ☐수정:____ |
-| 4 | 애쓰지 않아도 | **짧은 소설집** (그림 김세희) | 마음산책 | 2022-05-05 (종이책) / 2022-05-09 (전자책) | [리디](https://ridibooks.com/books/754034553) | ISBN 9788960907874. 서점 분류는 "소설 > 한국소설". 짧은 소설 13편 + 원고지 약 100매 분량 1편. **사이트 분류 칸에 "짧은 소설"이 없음 — 소설집으로 넣을지 별도 분류로 둘지 확인 필요** (산문 아님) | ☐맞음 ☐틀림 ☐수정:____ |
+| 4 | 애쓰지 않아도 | **짧은 소설집** (그림 김세희) | 마음산책 | 2022-04-30 (종이책, 교보 기준 · 리디는 2022-05-05) / 2022-05-09 (전자책) | [리디](https://ridibooks.com/books/754034553) | ISBN 9788960907874. 서점 분류는 "소설 > 한국소설". 짧은 소설 13편 + 원고지 약 100매 분량 1편. **사이트 분류 칸에 "짧은 소설"이 없음 — 소설집으로 넣을지 별도 분류로 둘지 확인 필요** (산문 아님) | ☐맞음 ☐틀림 ☐수정:____ |
 | 5 | 아주 희미한 빛으로도 | 소설집 (세 번째 소설집) | 문학동네 | 2023-08-07 | [알라딘](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=321294005) | ISBN 9788954695053, 352쪽. 한 도서관 목록에 출판사가 "나무옆의자"로 잘못 적힌 곳이 있으나 서점 페이지는 모두 문학동네 | ☐맞음 ☐틀림 ☐수정:____ |
 | 6 | 백지 앞에서 | 산문집 (첫 산문집) | 문학동네 | **2026-04-30** | [알라딘](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=391370049) · [리디](https://ridibooks.com/books/371003869) | 종이책 ISBN 9791141603373(276쪽), 전자책 ISBN 9791141616823. 종이책·전자책 동시 출간. 서점 분류는 "에세이" | ☐맞음 ☐틀림 ☐수정:____ |
 | 7 | 몫 | 단편소설 (미메시스 「테이크아웃」 시리즈, 그림 손은경) | 미메시스 | 종이책 [미확인] / 전자책 2020-01 | [알라딘 전자책](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=226577494) | 시리즈 번호가 자료마다 11 또는 22로 다름. 종이책 출간일 확인 필요. 사이트 목록에 넣을지 여부도 확인 | ☐맞음 ☐틀림 ☐수정:____ |
@@ -70,7 +70,7 @@
 | # | 작품 | 언어 | 해외 출판사 | 연도 | 출처 | 비고 | 작가님 확인 |
 |---|---|---|---|---|---|---|---|
 | 1 | Shoko's Smile (쇼코의 미소) | 영어(미국) | Penguin Books | 2021 | [한국문학번역원](https://library.ltikorea.or.kr/translatedbooks/404254) · [Publishers Weekly](https://www.publishersweekly.com/9780143135265) | 번역 Sung Ryu. 오디오북도 있음 | ☐맞음 ☐틀림 ☐수정:____ |
-| 2 | Shoko's Smile (쇼코의 미소) | 영어(영국) | Hodder & Stoughton | 2021 | [Hachette UK](https://www.hachette.co.uk/titles/choi-eunyoung/shokos-smile/9781529376067/) | 번역 Sung Ryu | ☐맞음 ☐틀림 ☐수정:____ |
+| 2 | Shoko's Smile (쇼코의 미소) | 영어(영국) | John Murray (2026-12-25 정정, docs/fact-check.md) | 2021 | [John Murray](https://www.johnmurraypress.co.uk/titles/choi-eunyoung/shokos-smile/9781529376043/) | 번역 Sung Ryu | ☐맞음 ☐틀림 ☐수정:____ |
 | 3 | The Summer (그 여름) | 영어 | Asia Publishers [미검증] | 2017 | [London Korean Links](https://londonkoreanlinks.net/book_item/the-summer/) [미검증] | 번역 Jamie Chang [미검증] | ☐맞음 ☐틀림 ☐수정:____ |
 | 4 | ショウコの微笑 (쇼코의 미소) | 일본어 | クオン(CUON) | 2018 | [한국문학번역원 작가 페이지](https://library.ltikorea.or.kr/writer/200625) · [지쿠마쇼보 작가 소개](https://chikumashobo.co.jp/author/007292/) | 요시카와 나기 감수 | ☐맞음 ☐틀림 ☐수정:____ |
 | 5 | わたしに無害なひと (내게 무해한 사람) | 일본어 | 亜紀書房 | 2020 | [한국문학번역원 작가 페이지](https://library.ltikorea.or.kr/writer/200625) · [지쿠마쇼보 작가 소개](https://chikumashobo.co.jp/author/007292/) | 번역 후루카와 아야코 | ☐맞음 ☐틀림 ☐수정:____ |
