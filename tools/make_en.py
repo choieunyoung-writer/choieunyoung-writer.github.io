@@ -20,7 +20,6 @@ M = [
  # ── 2026-12 개편: 문학동네 「Author Portfolio」(고운대표 전달 2026-12)의 영어 원문. 공식 영문 제목·발췌도 여기서 가져왔다 ──
  ('간결하고 꾸밈없는 문장으로, 동시대의 정치적 현실 속에 놓인 여성들의 삶을 가까이에서 그려 왔다. 소외된 삶을 또렷이 비추어 온 작품들은 열일곱 개 언어로 옮겨졌다.', 'She is known for her crisp, unembellished prose and for painting intimate portraits of women’s lives in a contemporary political setting. Throughout her career, she has written stories that bring marginalized lives into focus. Her works have been translated into seventeen languages.'),
  ('창가에 서서 먼 곳을 바라보는 소설가 최은영', 'Novelist Choi Eunyoung standing by a window, looking into the distance'),
- ('문학동네 작가 포트폴리오(영문)를 옮긴 초안입니다. (작가님 확인 전)', 'Text from the author portfolio by Munhakdongne. (pending the author’s confirmation)'),
  # 책 한 줄 / 소개
  ('거짓 없이, 감춤 없이, 후회 없이. 담대한 용기로 빛나는 순백의 글쓰기', 'An intimate and bold collection of essays that turns inward.'),
  ('시선을 자신의 안쪽으로 돌린 내밀하고 대담한 산문집. 소설 속 깊은 공감 뒤에 있던 경험과 두려움, 연약함을 꺼내어 보인다.', 'Very personal experiences, fears, and vulnerabilities behind her characteristic empathy.'),
@@ -168,10 +167,8 @@ M = [
  ('소설집 『쇼코의 미소』(2016), 『내게 무해한 사람』(2018), 『아주 희미한 빛으로도』(2023), 장편소설 『밝은 밤』(2021), 짧은 소설 『애쓰지 않아도』(2022), 산문집 『백지 앞에서』(2026)를 펴냈다.', 'Her books include the story collections Shoko’s Smile (2016), Someone Who Can’t Hurt Me (2018) and Even the Faintest Light (2023), the novel Bright Night (2021), the short fiction collection [English title pending] (2022), and the essay collection Before a Blank Page (2026).'),
  ('작품은 영어·일본어·중국어·스페인어 등으로 번역되어 출간되었다.', 'Her work has been published in English, Japanese, Chinese, Spanish and other languages.'),
  ('(작가님 확인 전)', '(pending confirmation)'),
- ('[작가님이 덧붙이고 싶은 이야기 — 작가님 확인 후]', '[Anything else the author would like to add — pending confirmation]'),
  ('사진: 문학광장 [촬영자 표기 — 작가님 확인 후]', 'Photo: Munhak Gwangjang [photographer credit pending]'),
  ('시안입니다. 아래 내용은 작가님 확인 전 자리표시이며 실제 정보가 아닙니다.', 'Draft. Content below is placeholder, pending the author’s confirmation.'),
- ('[문의 용도 한두 줄 — 예: 강연·번역·출판 문의. 작가님 확인 후]', '[One or two lines on enquiries — e.g. talks, translation, publishing. Pending confirmation]'),
  ('2013년 『작가세계』 신인상, 중편소설 「쇼코의 미소」 당선', '2013, Writer’s World (Jakga Segye) New Writer’s Award for the novella “Shoko’s Smile”'),
  ('사진: 문학광장 작가정보 [촬영자 표기 — 작가님 확인 후]', 'Photo: Munjang (Literature Plaza) author page [Photographer credit — pending confirmation]'),
  ('[작가 소개 한두 줄 — 작가님이 주신 글로 채웁니다]', '[One or two lines about the author — from the author’s own text]'),
@@ -186,6 +183,7 @@ M = [
  ('[작가 사진 — 저작권 확인 후]', '[Author photo — pending permission]'),
  ('[링크 — 작가님이 주신 링크]', '[Link — from the author]'),
  ('[매체 인용 — 허락 확인 후]', '[Press quote — pending permission]'),
+ ('교보문고 ↗', 'Kyobo ↗'), ('예스24 ↗', 'YES24 ↗'), ('알라딘 ↗', 'Aladin ↗'),
  ('[서점 링크 — 작가님 확인 후]', '[Bookshop link — pending confirmation]'),
  ('[한 줄 소개 — 작가님 확인 후]', '[One-line description — pending confirmation]'),
  ('[번역 출간 — 작가님 확인 후]', '[Translations — pending confirmation]'),
