@@ -1,28 +1,25 @@
-# 검색엔진 등록 준비 (2026-11-16)
+# 검색에 나오게 하기 (2026-12-26 고침)
 
-플랜짐 예약앱 터미널이 공유한 글(사이트 공개 당일 검색엔진 4곳에 등록) 기준. 아직 **시안 단계라 실제로 등록하지는 않았고, 틀만 준비**해 두었다.
+고운대표 말씀(2026-12-26): "이제 어느정도 검색이 되어도 될것같아". 완성된 쪽부터 연다.
 
-> **중요: 노출(공개)은 작가님 최종 확인 후에만 한다(CLAUDE.md).** 아래 4곳 등록은 noindex를 지우고 정식 공개하는 날 한 번에 처리한다. 지금은 계정 로그인이 필요한 1~2단계까지만 미리 해 둘 수 있다.
+## 무엇을 열고 무엇을 막나
+- **검색에 내는 쪽(9):** 홈, 소개, 작품, 책 여섯 권 상세 (모두 한국어)
+- **계속 막는 쪽:** 소식·연락("준비 중입니다"만 있음), 영어판 전체(자리표시가 남아 있음), 응접실(`/studio`)
+- 목록은 `tools/make_en.py`의 `OPEN`(한국어)·`OPEN_EN`(영어) 두 줄이다. 쪽 이름을 넣고 `python3 tools/make_en.py`를 돌리면 noindex·사이트맵·언어 짝이 같이 바뀐다. 목록에 없는 쪽은 저절로 막힌다.
+- `robots.txt`는 모두 허용이다. 막을 쪽은 그 쪽의 noindex로 막는다. `robots.txt`에서 막으면 로봇이 noindex를 읽지 못해 주소만 검색에 남을 수 있다.
+- `_config.yml`이 작업 메모(`docs/`, `open-items.md`, `CLAUDE.md` 등)와 견본 쪽(`book.html`)을 홈페이지에서 뺀다. 깃허브 저장소에는 그대로 있다.
 
-## 준비해 둔 것
-- `robots.txt`: 지금은 `Disallow: /`로 막아 둠(시안 단계). 공개일에 이 줄을 지우고 `Sitemap:` 줄 주석을 해제.
-- `sitemap.xml`: 한국어·영어 페이지 주소 목록. 공개일에 각 검색엔진에 제출.
+## 등록 (고운대표 로그인 필요)
+검색을 막지 않는 것만으로는 언제 나올지 알 수 없어서 직접 등록한다. 공개한 뒤에 한다.
 
-## 검색엔진 4곳 — 로그인은 고운대표가 직접
-
-| 검색엔진 | 할 일 | 필요한 것 |
+| 검색엔진 | 할 일 | 이 세션에 알려 줄 것 |
 |---|---|---|
-| 구글 서치콘솔 | [search.google.com/search-console](https://search.google.com/search-console) → 속성 추가 → **URL 접두어** 방식으로 `https://www.choieunyoung.net/` 등록 | HTML 태그 인증 코드(또는 HTML 파일) |
-| 네이버 서치어드바이저 | [searchadvisor.naver.com](https://searchadvisor.naver.com) → 사이트 등록 | 사이트 소유 확인용 메타태그 또는 HTML 파일 |
-| 빙 웹마스터 도구 | [bing.com/webmasters](https://www.bing.com/webmasters) → 구글 서치콘솔 연동으로 바로 가져오기 가능 | (서치콘솔 연동 시 별도 인증 불필요할 수 있음) |
-| 다음(카카오) 웹마스터 도구 | [webmaster.daum.net](https://webmaster.daum.net) → 사이트 등록 | robots.txt에 넣는 PIN 코드 |
+| 구글 서치콘솔 | [search.google.com/search-console](https://search.google.com/search-console) → 속성 추가 → **URL 접두어**에 `https://www.choieunyoung.net/` → 확인 방법 **HTML 태그** | `google-site-verification` 코드 |
+| 네이버 서치어드바이저 | [searchadvisor.naver.com](https://searchadvisor.naver.com) → 웹마스터 도구 → 사이트 등록 → **HTML 태그** | `naver-site-verification` 코드 |
+| 빙 웹마스터 도구 (선택) | [bing.com/webmasters](https://www.bing.com/webmasters) → 구글 서치콘솔에서 가져오기 | 없음 |
+| 다음 웹마스터도구 (선택) | [webmaster.daum.net](https://webmaster.daum.net) → PIN 코드 발급 | `robots.txt`에 넣을 PIN 줄 |
 
-## 대표님이 할 일
-1. 위 4곳에 로그인해서 사이트 등록을 시작한다.
-2. 각 사이트가 주는 **인증 코드**(메타태그 또는 PIN)를 이 세션에 알려 준다.
-3. 이 세션이 코드를 각 페이지 `<head>`(메타태그 방식) 또는 `robots.txt`(다음 PIN)에 넣는다.
-4. 작가님 최종 확인이 끝나면: noindex 삭제 + `robots.txt`의 `Disallow` 삭제 + `Sitemap` 줄 활성화 + 각 검색엔진에서 "제출/확인" 버튼 누르기(이 버튼은 대표님이 직접 누름).
+순서: ① 대표님이 코드를 받아 알려 준다 → ② 이 세션이 홈에 넣고 공개한다 → ③ 대표님이 "확인"을 누른다 → ④ 사이트맵에 `https://www.choieunyoung.net/sitemap.xml`을 제출한다.
 
-## 지금 바로 할 수 있는 것
-- 로그인·사이트 추가까지는 지금 해도 안전하다(공개되지 않음).
-- "확인됨" 상태가 되어도 **색인(검색 노출)은 noindex가 걸려 있으면 안 됨** — 공개일까지는 걱정 없음.
+## 되돌리기
+다시 막으려면 `OPEN`을 비우고 `python3 tools/make_en.py`를 돌려 공개한다. 이미 검색에 나온 결과는 로봇이 다시 다녀간 뒤에 사라진다. 급하면 서치콘솔의 "삭제" 메뉴를 쓴다.

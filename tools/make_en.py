@@ -8,6 +8,15 @@ SITE = 'https://www.choieunyoung.net/'
 def url(f, en=False):
     return SITE + ('en/' if en else '') + ('' if f == 'index.html' else f)
 PAGES = sorted(p for p in glob.glob('*.html'))
+# 검색에 내는 쪽(고운대표 2026-12-26 "이제 어느 정도 검색이 되어도 될 것 같아"). 여기 없는 쪽은 noindex로 막고 사이트맵에서도 뺀다.
+# 소식·연락은 아직 "준비 중입니다"뿐이고, 영어판은 [English title] 같은 자리표시가 남아 있어 넣지 않았다.
+OPEN = {'index.html', 'about.html', 'works.html', 'book-shoko.html', 'book-harmless.html', 'book-bright-night.html',
+        'book-effortless.html', 'book-faint-light.html', 'book-blank-page.html'}
+OPEN_EN = set()
+assert OPEN | OPEN_EN <= set(PAGES), '검색 목록에 없는 쪽이 있다'
+def robots(t, is_open):
+    t = re.sub(r'<meta name="robots"[^\n]*\n', '', t)
+    return t if is_open else t.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
 M = [
  # 책 고르기 안내(works.html 맨 위). 영어 제목이 없는 책은 한국어 제목 그대로 둔다
  ('>어떤 책부터 읽을까요?<', '>Where would you like to begin?<'),
@@ -114,7 +123,7 @@ M = [
  ('소개 더 보기 →', 'More about the author →'), ('수록작</h2>', 'Selected stories</h2>'), ('실린 글</h2>', 'Selected essays</h2>'), ('인물</h2>', 'Characters</h2>'),
  ('<dt>출간</dt>', '<dt>Published</dt>'), ('<dt>분량</dt>', '<dt>Length</dt>'), ('<dt>그림</dt>', '<dt>Illustrations</dt>'), ('<dt>서점</dt>', '<dt>Bookshops</dt>'),
  # 긴 문장부터
- ('소설가 최은영의 공식 홈페이지. 작품과 소식을 만나 보세요.', 'The official website of novelist Choi Eunyoung — her books and news.'),
+ ('소설가 최은영의 공식 홈페이지. 『쇼코의 미소』, 『밝은 밤』, 『아주 희미한 빛으로도』 등 작품을 소개합니다.', 'The official website of novelist Choi Eunyoung and her books.'),
  ('소설가 최은영의 프로필과 작품 세계.', 'A profile of novelist Choi Eunyoung and her work.'),
  ('최은영 작가의 소설집·장편·짧은 소설·산문 작품 목록.', 'A list of Choi Eunyoung’s story collections, novels, short fiction and essays.'),
  ('최은영 작가의 강연·낭독·행사 소식.', 'News on Choi Eunyoung’s talks, readings and events.'),
@@ -315,12 +324,14 @@ for f in PAGES:
     ko = re.sub(r'<meta property="og:url"[^\n]*\n', '', ko)
     ko = re.sub(r'(<meta property="og:image" content=")(?!https?:)', r'\1' + SITE, ko)
     ko = ko.replace('<meta property="og:image"', f'<meta property="og:url" content="{url(f)}">\n<meta property="og:image"', 1)
-    alt = f'<link rel="alternate" hreflang="ko" href="{url(f)}"><link rel="alternate" hreflang="en" href="{url(f, True)}">\n'
+    alt = f'<link rel="alternate" hreflang="ko" href="{url(f)}"><link rel="alternate" hreflang="en" href="{url(f, True)}">\n' if f in OPEN and f in OPEN_EN else ''
+    ko = robots(ko, f in OPEN)
     ko = ko.replace('<link rel="stylesheet"', alt + f'<link rel="canonical" href="{url(f)}">\n<link rel="stylesheet"', 1)
     open(f, 'w').write(ko)
     en = ko.replace('<html lang="ko">', '<html lang="en">')
     en = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', en)
     en = en.replace(toggle(f, False), toggle(f, True))
+    en = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', en, flags=re.S)  # 홈페이지 이름 정보는 대표 주소인 한국어 첫 화면에만
     en = en.replace(f'<link rel="canonical" href="{url(f)}">', f'<link rel="canonical" href="{url(f, True)}">').replace(f'og:url" content="{url(f)}"', f'og:url" content="{url(f, True)}"')
     en = en.replace('>한국어<', '>@@KO@@<')
     # 히어로 아래 줄: 영어판에서는 한글 이름을 함께 보여 준다
@@ -336,13 +347,15 @@ for f in PAGES:
         en = re.sub(r'<ol class="story-list plain">.*?</ol>', '<ol class="story-list"><li><h3>The Summer</h3></li></ol>', en, flags=re.S)
     en = re.sub(r'<ol class="story-list plain">.*?</ol>', '<p>[Contents — English titles pending]</p>', en, flags=re.S)
     en = re.sub(r'\s*<li><h3>(?:[^<]*[가-힣\[][^<]*|Author’s afterword)</h3>.*?</li>', '', en)
-    open('en/' + f, 'w').write(en)
-# 사이트맵: 견본 쪽(book.html)만 빼고 두 언어 모두
+    open('en/' + f, 'w').write(robots(en, f in OPEN_EN))
+# 사이트맵: 검색에 내는 쪽만
 with open('sitemap.xml', 'w') as s:
-    s.write('<?xml version="1.0" encoding="UTF-8"?>\n<!-- tools/make_en.py가 만든다. 정식 공개 후 각 페이지 noindex를 지운 뒤에 검색엔진에 제출한다. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
-    for f in sorted(set(PAGES) - {'book.html'}, key=lambda p: (p != 'index.html', p)):
-        for e in (False, True):
-            s.write(f'  <url>\n    <loc>{url(f, e)}</loc>\n    <xhtml:link rel="alternate" hreflang="ko" href="{url(f)}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="{url(f, True)}"/>\n  </url>\n')
+    s.write('<?xml version="1.0" encoding="UTF-8"?>\n<!-- tools/make_en.py가 만든다 -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
+    for f in sorted(OPEN | OPEN_EN, key=lambda p: (p != 'index.html', p)):
+        pair = f'    <xhtml:link rel="alternate" hreflang="ko" href="{url(f)}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="{url(f, True)}"/>\n' if f in OPEN and f in OPEN_EN else ''
+        for e, pages in ((False, OPEN), (True, OPEN_EN)):
+            if f in pages:
+                s.write(f'  <url>\n    <loc>{url(f, e)}</loc>\n{pair}  </url>\n')
     s.write('</urlset>\n')
 left = {}
 for f in PAGES:
@@ -351,3 +364,8 @@ for f in PAGES:
     l = set(re.findall(r'[가-힣][가-힣 ·]*', s)) - {'한국어', '최은영', '애쓰지 않아도'}
     if l: left[f] = l
 print('pages:', PAGES); print('leftover Korean in en/:', left or 'none')
+# 검색에 낸 쪽에 미완성 표시가 남아 있으면 알려 준다
+def unfinished(p):
+    s = re.sub(r'<!--.*?-->|<script.*?</script>', '', open(p).read(), flags=re.S)
+    return re.findall(r'\[[^\]<]{2,}\]|작가님 확인 전|준비 중|pending', re.sub(r'<[^>]+>', ' ', s))
+print('검색에 낸 쪽의 미완성 표시:', {p: u for p in [*OPEN, *('en/' + f for f in OPEN_EN)] if (u := unfinished(p))} or '없음')
