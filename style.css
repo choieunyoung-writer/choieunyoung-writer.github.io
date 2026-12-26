@@ -1000,10 +1000,29 @@ html[lang="ja"] .hall-title h1{font-size:clamp(1.95rem,1.4rem + 2.6vw,4rem);whit
 .vol{position:absolute;left:0;bottom:0;margin:0;padding:0;border:0;background:none;font:inherit;color:#1F2430;cursor:pointer;transform-style:preserve-3d;transform-origin:50% 100%;transition:transform .85s var(--out),translate .3s var(--out)}
 .vol-spine,.vol-front{position:absolute;top:0;height:100%;backface-visibility:hidden}
 .vol-spine{left:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0 10px;transform:translateZ(calc(var(--f) / 2));background:linear-gradient(90deg,rgb(0 0 0 / .16),rgb(255 255 255 / .14) 22%,rgb(255 255 255 / 0) 60%,rgb(0 0 0 / .14)),var(--spine,#ddd);border-radius:2px}
-.vol.dark .vol-spine{color:#fff}
-.vol-t{writing-mode:vertical-rl;font-size:clamp(.78rem,calc(var(--t) * .34),1.15rem);letter-spacing:.08em;line-height:1;white-space:nowrap;overflow:hidden;max-height:82%}
-.vol-y{font-family:var(--latin);font-size:clamp(.75rem,calc(var(--t) * .24),.85rem);opacity:.75}
+.vol-t{writing-mode:vertical-rl;font-size:clamp(11px,calc(var(--t) * .46),1.25rem);letter-spacing:.14em;line-height:1;white-space:nowrap;overflow:hidden;max-height:54%;margin-top:4px}
+.vol-a{writing-mode:vertical-rl;font-size:clamp(8px,calc(var(--t) * .28),.78rem);letter-spacing:.14em;line-height:1;white-space:nowrap;margin:0;position:absolute;left:50%;translate:-50% 0;bottom:32%}
+.vol-p{writing-mode:vertical-rl;font-family:"Apple SD Gothic Neo",sans-serif;font-weight:800;font-size:clamp(8px,calc(var(--t) * .28),.8rem);letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .vol-t.two{white-space:normal;line-height:1.05;letter-spacing:.02em}
+/* 책마다 실제 책등의 바탕색·띠·글자색 */
+.vol .vol-spine{--shade:linear-gradient(90deg,rgb(0 0 0 / .1),rgb(255 255 255 / .18) 22%,rgb(255 255 255 / 0) 62%,rgb(0 0 0 / .09))}
+.vol.book-shoko .vol-spine{background:var(--shade),#fff;color:#2b2b2b}
+.book-shoko .vol-t{font-weight:300;word-spacing:1.2em}
+.vol.book-harmless .vol-spine{background:var(--shade),linear-gradient(180deg,#FBE584 0,#FBE584 47%,#DEDCD0 60%,#D3D6CF 82%,#93B8B3 91%,#C9CCC4 100%);color:#33383a}
+.book-harmless .vol-a{writing-mode:horizontal-tb;white-space:pre;text-align:center;letter-spacing:0;line-height:1.5;font-size:clamp(7px,calc(var(--t) * .24),.68rem)}
+.vol.book-bright-night .vol-spine{background:var(--shade),linear-gradient(180deg,transparent 79%,#89C0E8 79%),linear-gradient(180deg,#C9CDEB 0,#F1C3D3 16%,#C3D7EC 34%,#FBEBD0 45%,#F3C7C0 60%,#BFD9DA 72%,#CFDDE0 100%);color:#2F7F91}
+.book-bright-night .vol-t{color:#1F5F7C;font-size:clamp(12px,calc(var(--t) * .54),1.45rem)}
+.book-bright-night .vol-p,.book-blank-page .vol-p{color:#fff}
+.vol.book-effortless .vol-spine{background:var(--shade),#fff;color:#1c1c1c}
+.book-effortless .vol-t{font-family:"Apple SD Gothic Neo",sans-serif;font-weight:500}
+.book-effortless .vol-a{position:static;translate:none;margin:10px 0 auto}
+.book-harmless .vol-a{bottom:24%}
+.book-faint-light .vol-a{bottom:24%}
+.book-faint-light .vol-t{max-height:47%}
+.book-blank-page .vol-a{bottom:28%}
+.vol.book-faint-light .vol-spine{background:var(--shade),linear-gradient(180deg,#F7F5FA 79%,#FCDDD3 79%);color:#1F3A6E}
+.vol.book-blank-page .vol-spine{background:var(--shade),linear-gradient(180deg,transparent 75%,#B4C6DF 75%),repeating-linear-gradient(0deg,rgb(0 0 0 / .018) 0 1px,transparent 1px 3px),#F4F4F3;color:#8C9096}
+.book-blank-page .vol-t{font-weight:600}
 .vol-front{left:calc((var(--t) - var(--f)) / 2);width:var(--f);transform:rotateY(90deg) translateZ(calc(var(--t) / 2))}
 .vol .vol-front.work{position:absolute;animation:none;display:block}
 .vol .cover{display:block;width:100%;height:100%;aspect-ratio:auto;transform:none;border-radius:1px 3px 3px 1px;box-shadow:inset 0 0 0 1px rgb(31 36 48 / .08),inset 6px 0 8px -6px rgb(35 37 47 / .4)}
@@ -1045,3 +1064,5 @@ html[lang="ja"] .hall-title h1{font-size:clamp(1.95rem,1.4rem + 2.6vw,4rem);whit
   .paged .tag .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .turns{gap:10px;margin:0}
 }
+
+html:not([lang^=ko]) .vol-t{max-height:68%}

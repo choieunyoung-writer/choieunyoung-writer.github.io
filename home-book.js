@@ -226,12 +226,15 @@
   /* ── 첫 화면은 책장: 책등이 서 있고 한 권만 앞을 본다. 책등을 누르면 빠져나와 돌아서고, 다시 누르면 펼쳐진다 ── */
   var shelf=el('div','bookcase',hall),name=el('p','shelf-name',shelf),row=el('div','shelf-row',shelf);name.setAttribute('aria-hidden','true');
   el('i','shelf-board',shelf);
-  var full=t(hall,'h1'),THICK=[.135,.15,.19,.115,.165,.13],TALL=[.95,.9,1,.88,.96,.92],pick=Math.min(2,n-1),leaving=0;
+  /* 책등은 실제 책 비율: 키(mm)는 210·210·210·185·200·200, 두께는 책등 사진의 가로세로 비율 */
+  var REAL={'book-shoko':[1,.076,'소설'],'book-harmless':[1,.083,'소설'],'book-bright-night':[1,.094,'장편소설'],'book-effortless':[.881,.092,'',1],'book-faint-light':[.952,.128,'소설'],'book-blank-page':[.952,.071,'산문']},ko=/^ko/i.test(document.documentElement.lang);
+  var full=t(hall,'h1'),THICK=[],TALL=[],pick=Math.min(2,n-1),leaving=0;
   var books=items.map(function(li,i){
     var key=(/book-[\w-]+/.exec(li.className)||[''])[0],b=el('button','vol '+key,row);b.type='button';b.setAttribute('aria-label',t(li,'.t')+' '+t(li,'time'));
-    var m=(getComputedStyle(li).getPropertyValue('--spine')||'#ddd').trim().slice(1),lum=[0,2,4].reduce(function(a,k,j){return a+parseInt(m.substr(k,2),16)*[.3,.59,.11][j]},0);
-    if(lum<170)b.classList.add('dark');
-    var sp=el('span','vol-spine',b);el('span','vol-t',sp,t(li,'.t').replace(/’/g,"'")); /* 세로 글에서 둥근 따옴표는 벌어진다 */el('span','vol-y',sp,t(li,'time'));
+    var R=REAL[key]||[.95,.09,''];TALL[i]=R[0];THICK[i]=R[1];
+    var sp=el('span','vol-spine',b);el('span','vol-t',sp,t(li,'.t').replace(/’/g,"'")); /* 세로 글에서 둥근 따옴표는 벌어진다 */
+    if(ko)el('span','vol-a',sp,'최은영'+(R[2]?(key==='book-harmless'?'\n':' ')+R[2]:''));
+    el('span','vol-p',sp,R[3]?(ko?'마음산책':'Maumsanchaek'):(ko?'문학동네':'Munhakdongne'));
     var fr=el('span','vol-front '+key+' work',b);fr.appendChild(li.querySelector('.cover').cloneNode(false));
     b.addEventListener('click',function(){if(i===pick)openBook();else choose(i)});
     return b;
@@ -252,7 +255,7 @@
     fit();
   }
   /* 긴 제목은 잘리지 않게 글자를 줄인다 */
-  function fit(){books.forEach(function(b){var e=b.querySelector('.vol-t');e.style.fontSize='';e.classList.remove('two');var px=parseFloat(getComputedStyle(e).fontSize);while(px>12&&e.scrollHeight>e.clientHeight+1){px=Math.max(12,px-.5);e.style.fontSize=px+'px'}if(e.scrollHeight>e.clientHeight+1)e.classList.add('two')})} /* 12px보다 줄이지 않고 두 줄로 */
+  function fit(){books.forEach(function(b){var e=b.querySelector('.vol-t');e.style.fontSize='';e.classList.remove('two');var px=parseFloat(getComputedStyle(e).fontSize);while(px>10&&e.scrollHeight>e.clientHeight+1){px=Math.max(10,px-.5);e.style.fontSize=px+'px'}if(e.scrollHeight>e.clientHeight+1)e.classList.add('two')})} /* 10px보다 줄이지 않고 두 줄로 */
   if(document.fonts)document.fonts.ready.then(fit);
   function label(){openLink.classList.remove('off');openLink.href=items[pick].querySelector('a').getAttribute('href');openLink.removeAttribute('tabindex')}
   function choose(i){pick=i;arrange();label()}
