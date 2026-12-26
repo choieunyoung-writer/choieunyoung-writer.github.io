@@ -94,12 +94,23 @@
 
   /* ── 자리 잡기 ── */
   var stage=hall.querySelector('.stage-gap');
+  /* 넓게 펼친 책이 이름, 언어 줄, 메뉴에 붙지 않게: 책 윗변이 그 높이에 걸리면 옆이 비킬 때까지 줄인다 */
+  function clearHead(v,r){
+    var head=document.querySelector('.sitehead');if(!head)return;
+    var boxes=[].map.call(head.querySelectorAll('.menu a, .lang a, .lang button'),function(e){var q=e.getBoundingClientRect();return q.width>1?[q.left-r.left,q.right-r.left,q.bottom-r.top]:null}).filter(Boolean);
+    var brand=head.querySelector('.brand'),cs=getComputedStyle(head);
+    if(brand){var x=head.getBoundingClientRect().left-r.left+parseFloat(cs.paddingLeft);boxes.push([x,x+brand.scrollWidth,head.getBoundingClientRect().top-r.top+parseFloat(cs.paddingTop)+brand.scrollHeight])} /* 닫힌 책장에서는 이름이 숨어 있어 글자 크기로 잰다 */
+    function hit(){var R=paper.project([1.05,paper.H*.52,0]),L=paper.project([-1.05,paper.H*.52,0]);return boxes.some(function(q){return R[1]<q[2]+14&&L[0]<q[1]+22&&R[0]>q[0]-22})}
+    for(var i=0;i<30&&hit();i++)v.s*=.98;
+  }
   function layout(first){
     var r=hall.getBoundingClientRect(),q=stage.getBoundingClientRect(),w=r.width,h=r.height,one=innerWidth<760,tilt=one?.2:.3,f=Math.cos(tilt)*paper.H;
     var s=one?Math.min(w*.8,q.height/f/1.06):Math.min(q.width/2/1.1,q.height/f/1.13,470),mid=q.left-r.left+q.width/2,old=desk.style.getPropertyValue('--pw');
     var v={w:w,h:h,dpr:Math.min(window.devicePixelRatio||1,2,Math.sqrt(5.2e6/(w*h))),s:s,x:one?mid-s*.485:mid,y:q.top-r.top+q.height*(one?.5:.485),dist:one?5:4.4,tilt:tilt};
     if(shelving())arrange();
-    paper.view=v;paper.fade=one?.12:.17;
+    paper.view=v;
+    if(!one)clearHead(v,r);s=v.s;
+    paper.fade=one?.12:.17;
     if(first||old!==s.toFixed(1)+'px'||one!==single){desk.style.setProperty('--pw',s.toFixed(1)+'px');desk.style.setProperty('--ph',(s*paper.H).toFixed(1)+'px');
       ratio=Math.min(3,Math.max(1.6,v.dpr*1.2),1080/s);var at={};for(var k in P)at[k]=P[k].at;paper.forget();build();for(k in P)P[k].at=at[k]&&at[k]>0?1e4:undefined;
       for(k in P)if(P[k].at)P[k].at=(script(P[k]),P[k].keys.length)}
