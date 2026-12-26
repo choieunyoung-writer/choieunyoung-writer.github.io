@@ -139,7 +139,7 @@ M = [
  ('번역 출간된 언어', 'Published translations'), ('<b>출간 예정</b>', '<b>Forthcoming in</b>'),
  ('<dt>번역</dt><dd>[언어 · 출판사', '<dt>Translations</dt><dd>[Language · publisher'),
  ('첫 산문집 · ', 'First essay collection · '), ('첫 소설집 · ', 'First story collection · '), ('두 번째 소설집 · ', 'Second story collection · '), ('세 번째 소설집 · ', 'Third story collection · '), ('첫 장편소설 · ', 'First novel · '),
- ('이 책 펼치기', 'Open this book'), ('안으로', 'Enter'), ('열쇠말', 'Keywords'), ('연도로 가기', 'Jump to year'), ('다른 책으로', 'Other books'), ('앞선 책', 'Earlier book'), ('다음 책', 'Next book'),
+ ('이 책 펼치기', 'Open this book'), ('안으로', 'Enter'), ('열쇠말', 'Keywords'), ('연도로 가기', 'Jump to year'), ('다른 책으로', 'Other books'), ('책장', 'Bookshelf'), ('앞선 책', 'Earlier book'), ('다음 책', 'Next book'),
  ('소개 더 보기 →', 'More about the author →'), ('수록작</h2>', 'Selected stories</h2>'), ('실린 글</h2>', 'Selected essays</h2>'), ('인물</h2>', 'Characters</h2>'),
  ('<dt>출간</dt>', '<dt>Published</dt>'), ('<dt>분량</dt>', '<dt>Length</dt>'), ('<dt>그림</dt>', '<dt>Illustrations</dt>'), ('<dt>서점</dt>', '<dt>Bookshops</dt>'),
  # 긴 문장부터
@@ -367,7 +367,7 @@ for f in PAGES:
         ko = ko.replace('<title>', ''.join(f'<meta name="{k}" content="{v}">\n' for k, v in VERIFY.items() if v) + '<title>', 1)
     open(f, 'w').write(ko)
     en = ko.replace('<html lang="ko">', '<html lang="en">')
-    en = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|talk\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', en)
+    en = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|paper\.js[^"]*|home-book\.js[^"]*|talk\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', en)
     en = en.replace(toggle(f), toggle(f, 'en', 'Language', 'More languages'))
     en = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', en, flags=re.S)  # 홈페이지 이름 정보는 대표 주소인 한국어 첫 화면에만
     en = en.replace(f'<link rel="canonical" href="{url(f)}">', f'<link rel="canonical" href="{url(f, True)}">').replace(f'og:url" content="{url(f)}"', f'og:url" content="{url(f, True)}"')

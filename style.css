@@ -1002,13 +1002,15 @@ html[lang="ja"] .hall-title h1{font-size:clamp(1.95rem,1.4rem + 2.6vw,4rem);whit
 .vol-spine{left:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0 10px;transform:translateZ(calc(var(--f) / 2));background:linear-gradient(90deg,rgb(0 0 0 / .16),rgb(255 255 255 / .14) 22%,rgb(255 255 255 / 0) 60%,rgb(0 0 0 / .14)),var(--spine,#ddd);border-radius:2px}
 .vol.dark .vol-spine{color:#fff}
 .vol-t{writing-mode:vertical-rl;font-size:clamp(.78rem,calc(var(--t) * .34),1.15rem);letter-spacing:.08em;line-height:1;white-space:nowrap;overflow:hidden;max-height:82%}
-.vol-y{font-family:var(--latin);font-size:clamp(.6rem,calc(var(--t) * .24),.85rem);opacity:.75}
+.vol-y{font-family:var(--latin);font-size:clamp(.75rem,calc(var(--t) * .24),.85rem);opacity:.75}
+.vol-t.two{white-space:normal;line-height:1.05;letter-spacing:.02em}
 .vol-front{left:calc((var(--t) - var(--f)) / 2);width:var(--f);transform:rotateY(90deg) translateZ(calc(var(--t) / 2))}
 .vol .vol-front.work{position:absolute;animation:none;display:block}
 .vol .cover{display:block;width:100%;height:100%;aspect-ratio:auto;transform:none;border-radius:1px 3px 3px 1px;box-shadow:inset 0 0 0 1px rgb(31 36 48 / .08),inset 6px 0 8px -6px rgb(35 37 47 / .4)}
 .vol .cover::after{content:none}
 @media (hover:hover){.vol:not(.sel):hover{translate:0 -10px}}
-.to-shelf{font:inherit;font-size:.9rem;color:var(--ink);background:none;border:0;padding:12px 8px;cursor:pointer;letter-spacing:.06em}
+.to-shelf{white-space:nowrap;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:0;padding:12px 8px;cursor:pointer;letter-spacing:.06em}
+@media (max-width:759px){.turns a{min-width:0;flex:0 1 auto}.turns button{flex:none}.to-shelf{font-size:.82rem;padding:12px 2px}}
 .shelving .to-shelf,.shelving .turns button[aria-label]{display:none}
 .shelving .leaves-gl{opacity:0;pointer-events:none}
 .leaves-gl{transition:opacity .45s}

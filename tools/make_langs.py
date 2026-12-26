@@ -49,7 +49,7 @@ def build(code):
         lang_label, more_label = tr('언어') if '언어' in d['t'] else 'Language', d['t'].get('언어', 'Language')
         s = re.sub(r'<div class="lang".*?</div>', '@@LANG@@', s, flags=re.S)
         s = s.replace('<html lang="ko">', f'<html lang="{tag}" class="x-{kind}"' + (' dir="rtl"' if kind == 'ar' else '') + '>')
-        s = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|talk\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', s)
+        s = re.sub(r'(href|src)="(?!https?:|#|\.\./|mailto:)(style\.css[^"]*|book-open\.js[^"]*|home\.js[^"]*|paper\.js[^"]*|home-book\.js[^"]*|talk\.js[^"]*|images/[^"]*|studio/[^"]*)"', r'\1="../\2"', s)
         s = s.replace(f'<link rel="canonical" href="{url(f)}">', f'<link rel="canonical" href="{url(f, code)}">').replace(f'og:url" content="{url(f)}"', f'og:url" content="{url(f, code)}"')
         s = re.sub(r'\n?<link rel="alternate" hreflang[^\n]*', '', s)
         s = s.replace('og:locale" content="ko_KR"', f'og:locale" content="{og}"')

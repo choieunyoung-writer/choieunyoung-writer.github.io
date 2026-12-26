@@ -138,7 +138,8 @@ function phoneJobs(browser, base) {
         }
         for (const e of document.querySelectorAll('a,button,summary')) {
           if (!seen(e) || e.closest('[aria-hidden=true]') || e.tabIndex < 0) continue;
-          const r = e.getBoundingClientRect();
+          // 책장에서 앞을 보는 책은 단추가 옆으로 서 있어, 누르는 자리는 앞표지다
+          const r = (e.matches('.vol.sel') ? e.querySelector('.vol-front') : e).getBoundingClientRect();
           if (r.height < 23.5 || r.width < 23.5) out.push(`누르는 자리 ${Math.round(r.width)}×${Math.round(r.height)}px "${text(e)}"`);
           if (!text(e) && !e.getAttribute('aria-label') && !e.querySelector('img[alt]:not([alt=""])')) out.push('이름 없는 단추 ' + e.outerHTML.slice(0, 60));
         }
@@ -163,13 +164,24 @@ function bookJobs(browser, base) {
     page.on('pageerror', e => bad('책 넘김', `${dir}index.html (너비 ${width}): ${e.message}`));
     for (const f of BOOKS) {
       await page.goto(base + dir + 'index.html'); await page.waitForTimeout(700);
-      const sheets = await page.evaluate(async f => {
-        document.querySelector(`.ledge a[href="${f}"]`).click();
+      // 손님처럼: 연도를 눌러 그 책까지 넘긴 뒤, 한 번 더 눌러 표지를 연다
+      const link = `.ledge a[href="${f}"]`;
+      const at = await page.evaluate(q => [...document.querySelectorAll('.ledge .work')].indexOf(document.querySelector(q).closest('.work')) + 1, link);
+      // 첫 화면은 책장이다. 앞을 보는 책을 눌러 펼쳐야 연도 줄이 나온다
+      await page.waitForTimeout(1100);
+      await page.locator('.vol.sel .vol-front').click({ force: true });
+      await page.waitForFunction(() => window.homeBook && window.homeBook.state().cur > 0);
+      await page.waitForTimeout(1300);
+      if (await page.evaluate(() => window.homeBook.state().cur) !== at) await page.locator(link).click();
+      await page.waitForFunction(i => window.homeBook.state().cur === i, at);
+      await page.waitForTimeout(1300);
+      const sheets = await page.evaluate(async q => {
+        document.querySelector(q).click();
         // 종이가 모두 넘어간 순간에 멈춰 두고 잰다
         document.getAnimations().forEach(a => { const t = a.effect && a.effect.target; if (t && /^bo-/.test(t.className || '')) { a.currentTime = 2120; a.pause(); } });
         await new Promise(r => setTimeout(r, 500));
         return [...document.querySelectorAll('.bo-page')].map(e => ({ text: e.textContent, over: e.scrollHeight - e.clientHeight > 1 || e.scrollWidth - e.clientWidth > 1 }));
-      }, f);
+      }, link);
       const where = `${dir}${f} (너비 ${width})`;
       if (sheets.length !== 7) bad('책 넘김', `${where}: 종이가 ${sheets.length}쪽(7쪽이어야 함)`);
       sheets.forEach((s, i) => {
@@ -182,14 +194,20 @@ function bookJobs(browser, base) {
   });
   if (ONLY !== 'langs') jobs.push(async () => {
     const step = async (name, fn) => { try { if (await fn() === false) bad('책 넘김', name); } catch (e) { bad('책 넘김', `${name} (${e.message.split('\n')[0]})`); } };
-    const [a, b] = BOOKS, page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
-    await page.goto(base + 'index.html'); await page.waitForTimeout(900);
-    await step('책을 눌러도 상세 쪽으로 들어가지 않음', async () => { await page.click(`.ledge a[href="${a}"]`); await page.waitForURL('**/' + a, { timeout: 8000 }); });
+    // 첫 화면은 책장 → 책 펴기 → 아래 연도 줄. 연도 줄은 처음 누르면 넘기고, 펼친 책을 다시 누르면 들어간다
+    // 책 순서는 파일 이름순이 아니라 화면의 연도 줄 순서다. a: 책장에서 처음 앞을 보는 셋째 책, b: 둘째 책
+    const [, b, a] = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/<li class="work[^>]*>[\s\S]*?href="(book-[^"]+)"/g)].map(m => m[1]);
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+    const year = f => `.ledge a[href="${f}"]`;
+    const open = async p => { await p.goto(base + 'index.html'); await p.waitForTimeout(1800); await p.click('.vol.sel .vol-front'); await p.waitForFunction(() => window.homeBook.state().cur === 3, null, { timeout: 4000 }); await p.waitForTimeout(1300); };
+    await step('책장의 책을 눌러도 펼쳐지지 않음', () => open(page));
+    await step('다른 연도를 누르면 넘어가지 않고 바로 들어감', async () => { const url = page.url(); await page.click(year(b)); await page.waitForTimeout(1500); return page.url() === url && await page.evaluate(() => window.homeBook.state().cur) === 2; });
+    await step('펼친 책을 다시 눌러도 상세 쪽으로 들어가지 않음', async () => { await page.click(year(b)); await page.waitForURL('**/' + b, { timeout: 8000 }); });
     await step('뒤로 오면 펼친 책이 남아 있음', async () => { await page.goBack(); await page.waitForTimeout(700); return await page.locator('.bo-layer').count() === 0; });
-    await step('한 번 더 눌러도 바로 들어가지 않음', async () => { await page.click(`.ledge a[href="${b}"]`); await page.waitForTimeout(400); await page.mouse.click(500, 300); await page.waitForURL('**/' + b, { timeout: 2200 }); });
+    await step('한 번 더 눌러도 바로 들어가지 않음', async () => { await open(page); await page.click(year(a)); await page.waitForTimeout(400); await page.mouse.click(500, 300); await page.waitForURL('**/' + a, { timeout: 2200 }); });
     await page.close();
     const ctx = await browser.newContext({ reducedMotion: 'reduce' }), still = await ctx.newPage();
-    await step('"움직임 줄이기"에서 바로 들어가지 않음', async () => { await still.goto(base + 'index.html'); await still.click(`.ledge a[href="${a}"]`); await still.waitForURL('**/' + a, { timeout: 2000 }); });
+    await step('"움직임 줄이기"에서 바로 들어가지 않음', async () => { await open(still); await still.click(year(a)); await still.waitForURL('**/' + a, { timeout: 2000 }); });
     await ctx.close();
   });
   return jobs;
