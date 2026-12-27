@@ -329,7 +329,7 @@ def excerpts(f):
     return f'<section class="from-book" aria-labelledby="fb-h">\n    <h2 id="fb-h" class="side-label">From the book</h2>\n    <div class="reveal">{q}\n    </div>\n  </section>\n  '
 
 # 검색 등록 확인 코드. 구글 서치 콘솔과 네이버 서치어드바이저가 준 값만 넣는다. 비어 있으면 아무것도 넣지 않는다
-VERIFY = {'google-site-verification': '', 'naver-site-verification': ''}
+VERIFY = {'google-site-verification': 'FIqfdFyhO-y73LSqsjB8ELxmR1FZNue4_1BmeGW437o', 'naver-site-verification': '681a449f65c2b530e8ae16ab1717ba946d505b2a'}
 # 책 쪽의 책 정보(검색이 읽는 것): 제목, 갈래, 출판사, 나온 해. 쪽에 적힌 것과 같아야 한다
 BOOK_LD = {
  'book-shoko.html': ('쇼코의 미소', '소설집', '문학동네', '2016'), 'book-harmless.html': ('내게 무해한 사람', '소설집', '문학동네', '2018'),
